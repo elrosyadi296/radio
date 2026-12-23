@@ -636,7 +636,9 @@
         TOKEN = "yapika_fm_admin_token";
       let s = load(),
         authToken = sessionStorage.getItem(TOKEN) || "",
-        syncTimer = null;
+        syncTimer = null,
+        saveQueue = Promise.resolve(),
+        pendingSaves = 0;
       function load() {
         try {
           const saved = JSON.parse(localStorage.getItem(KEY));
@@ -763,14 +765,18 @@
             if (localPin && pin !== localPin) throw Error("PIN tidak sesuai");
             if (!localPin && pin !== "2961078") throw Error("PIN tidak sesuai");
           }
-          openApp();
+          await openApp();
         } catch (e) {
           $("loginStatus").textContent = e.message;
         } finally {
           $("loginBtn").disabled = false;
         }
       }
-      function openApp() {
+      async function openApp() {
+        $("connection").textContent = endpoint()
+          ? "Memeriksa koneksi backend..."
+          : "Belum ada backend. Mode lokal hanya menyimpan data di browser ini.";
+        await refreshBackend();
         $("login").classList.add("hidden");
         $("app").classList.remove("hidden");
         render();
@@ -871,16 +877,24 @@
           });
         }
         $("apiUrl").value = endpoint();
-        $("connection").textContent = endpoint()
-          ? "Endpoint tersimpan. Sinkronisasi mengikuti hasil login dan backend."
-          : "Belum ada backend. Mode lokal hanya menyimpan data di browser ini.";
       }
-      async function syncSave(next) {
+      async function syncSave() {
         localStorage.setItem(KEY, JSON.stringify(s));
         render();
-        if (!endpoint()) return true;
+        if (!endpoint()) {
+          $("broadcastStatus").textContent =
+            "Tersimpan di browser ini saja. Konfigurasikan backend untuk menyimpan playlist bersama.";
+          $("broadcastStatus").className = "status";
+          return false;
+        }
+        const snapshot = JSON.parse(JSON.stringify(s));
+        pendingSaves++;
+        const request = saveQueue
+          .catch(() => {})
+          .then(() => post({ action: "saveState", state: snapshot }));
+        saveQueue = request;
         try {
-          await post({ action: "saveState", state: s });
+          await request;
           $("broadcastStatus").textContent = "Sinkronisasi backend berhasil.";
           $("broadcastStatus").className = "status success";
           return true;
@@ -888,6 +902,8 @@
           $("broadcastStatus").textContent = "Sinkronisasi gagal: " + e.message;
           $("broadcastStatus").className = "status";
           return false;
+        } finally {
+          pendingSaves--;
         }
       }
       function move(i, d) {
@@ -944,7 +960,7 @@
         $("addTrack").textContent = "＋ Tambahkan track";
         $("cancelEdit").classList.add("hidden");
       }
-      $("addTrack").onclick = () => {
+      $("addTrack").onclick = async () => {
         const title = $("title").value.trim();
         const url = $("url").value.trim();
         if (!title) {
@@ -972,9 +988,15 @@
           if (i >= 0) s.tracks[i] = track;
         } else s.tracks.push(track);
         save();
-        syncSave();
+        const synced = await syncSave();
         resetTrackForm();
-        toast("Track tersimpan");
+        toast(
+          synced
+            ? "Track tersimpan di backend."
+            : endpoint()
+              ? "Gagal menyimpan ke backend. Periksa status sinkronisasi."
+              : "Track hanya tersimpan di browser ini.",
+        );
       };
       $("trackSearch").oninput = render;
       $("trackFilter").onchange = render;
@@ -1095,9 +1117,18 @@
         )
           return ($("apiStatus").textContent =
             "URL Google Apps Script tidak valid.");
-        localStorage.setItem(API, u);
-        $("apiStatus").textContent = "Endpoint disimpan.";
-        render();
+        if (u) localStorage.setItem(API, u);
+        else localStorage.removeItem(API);
+        const activeEndpoint = endpoint();
+        $("apiStatus").textContent = u
+          ? "Endpoint disimpan. Gunakan Uji koneksi untuk memverifikasi backend."
+          : activeEndpoint
+            ? "Override lokal dihapus; menggunakan endpoint dari config.js."
+            : "Endpoint dihapus. Data berikutnya hanya tersimpan di browser ini.";
+        $("connection").textContent = activeEndpoint
+          ? "Endpoint berubah. Uji koneksi untuk memastikan playlist tersimpan bersama."
+          : "Belum ada backend. Mode lokal hanya menyimpan data di browser ini.";
+        $("apiUrl").value = activeEndpoint;
       };
       $("testApi").onclick = async () => {
         if (!endpoint())
@@ -1107,8 +1138,13 @@
           $("apiStatus").textContent = d?.ok
             ? "Koneksi berhasil: backend menjawab."
             : "Backend menjawab tetapi state tidak valid.";
-          if (d?.ok) {
+          if (d?.ok && !pendingSaves) {
             applyBackend(d.state);
+            $("connection").textContent =
+              "Terhubung · Sinkronisasi backend aktif";
+          } else if (d?.ok) {
+            $("apiStatus").textContent =
+              "Koneksi berhasil; perubahan lokal sedang disimpan.";
           }
         } catch (e) {
           $("apiStatus").textContent = e.message;
@@ -1120,20 +1156,28 @@
         if (Array.isArray(remote.tracks)) s.tracks = remote.tracks;
         save();
       }
+      async function refreshBackend() {
+        if (!endpoint()) {
+          $("connection").textContent =
+            "Belum ada backend. Mode lokal hanya menyimpan data di browser ini.";
+          return;
+        }
+        try {
+          const d = await jsonp(endpoint() + "?action=state");
+          if (!d?.ok) throw Error(d?.error || "Respons backend tidak valid");
+          if (!pendingSaves) applyBackend(d.state);
+          $("connection").textContent =
+            "Terhubung · Sinkronisasi backend aktif";
+        } catch (e) {
+          $("connection").textContent =
+            "Tidak terhubung · " + e.message + ". Data belum dipastikan tersimpan bersama.";
+        }
+      }
       async function setupPolling() {
         clearInterval(syncTimer);
         const secs = Math.max(3, +($("pollInterval").value || 5));
         syncTimer = setInterval(async () => {
-          if (!endpoint()) return;
-          try {
-            const d = await jsonp(endpoint() + "?action=state");
-            if (d?.ok) applyBackend(d.state);
-            $("connection").textContent =
-              "Terhubung · Sinkronisasi backend aktif";
-          } catch {
-            $("connection").textContent =
-              "Tidak terhubung · backend tidak dapat dijangkau";
-          }
+          await refreshBackend();
         }, secs * 1000);
       }
       $("pollInterval").onchange = () => {
@@ -1179,7 +1223,11 @@
           s = d;
           save();
           await syncSave();
-          toast("Backup berhasil dipulihkan");
+          toast(
+            endpoint()
+              ? "Backup berhasil dipulihkan dan dikirim ke backend."
+              : "Backup dipulihkan di browser ini saja; backend belum dikonfigurasi.",
+          );
         } catch {
           toast("File backup tidak valid");
         }
