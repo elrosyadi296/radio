@@ -1,0 +1,1190 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#061614" />
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+    <meta name="googlebot" content="noindex,nofollow,noarchive" />
+    <title>Studio Admin — YAPIKA FM</title>
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="./favicon/favicon.ico"
+      sizes="any"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./favicon/favicon-32x32.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="192x192"
+      href="./favicon/favicon-192x192.png"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #061614;
+        --panel: #0c2420;
+        --line: #1d4039;
+        --mint: #7ce4b5;
+        --white: #effaf5;
+        --muted: #91aaa0;
+        --red: #fa7777;
+        --gold: #e9c77b;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(circle at 10% 0%, #17483a66, transparent 30%),
+          var(--bg);
+        color: var(--white);
+        font:
+          14px "DM Sans",
+          sans-serif;
+        padding: 26px;
+      }
+      .wrap {
+        max-width: 1160px;
+        margin: auto;
+      }
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        margin-bottom: 24px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+      }
+      .logo {
+        width: 45px;
+        height: 45px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #9af0c8, #398f70);
+        display: grid;
+        place-items: center;
+        color: #06231a;
+        font-size: 22px;
+      }
+      .brand h1 {
+        font: 700 19px "Space Grotesk";
+        margin: 0;
+      }
+      .brand p {
+        margin: 3px 0 0;
+        color: var(--muted);
+        font-size: 10px;
+        letter-spacing: 1.4px;
+      }
+      .actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        border: 1px solid var(--line);
+        background: #102b26;
+        color: var(--white);
+        border-radius: 10px;
+        padding: 10px 13px;
+        font: 600 11px "DM Sans";
+        cursor: pointer;
+        text-decoration: none;
+      }
+      .btn.primary {
+        background: var(--mint);
+        color: #08251b;
+        border-color: var(--mint);
+      }
+      .btn.red {
+        color: #ff9999;
+        border-color: #a84e4e55;
+      }
+      .btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 18px;
+      }
+      .card {
+        background: linear-gradient(145deg, #0c2420, #0a1e1a);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 21px;
+        margin-bottom: 18px;
+      }
+      .card h2 {
+        font: 600 15px "Space Grotesk";
+        margin: 0 0 17px;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .card h2 span {
+        color: var(--mint);
+      }
+      .muted {
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.6;
+      }
+      .field {
+        margin-bottom: 13px;
+      }
+      .field label {
+        display: block;
+        font-size: 10px;
+        color: var(--muted);
+        font-weight: 700;
+        letter-spacing: 0.7px;
+        margin-bottom: 6px;
+      }
+      .field input,
+      .field select,
+      .field textarea {
+        width: 100%;
+        background: #061a16;
+        border: 1px solid var(--line);
+        color: var(--white);
+        padding: 11px 12px;
+        border-radius: 9px;
+        font: 12px "DM Sans";
+        outline: none;
+      }
+      .field textarea {
+        min-height: 85px;
+        resize: vertical;
+      }
+      .field input:focus,
+      .field textarea:focus,
+      .field select:focus {
+        border-color: var(--mint);
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 150px;
+        gap: 10px;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px;
+      }
+      .stat {
+        padding: 15px;
+        background: #ffffff06;
+        border: 1px solid #ffffff0c;
+        border-radius: 12px;
+      }
+      .stat small {
+        color: var(--muted);
+        font-size: 9px;
+        letter-spacing: 1px;
+      }
+      .stat b {
+        display: block;
+        font: 700 25px "Space Grotesk";
+        margin-top: 5px;
+      }
+      .stat span {
+        display: block;
+        color: var(--muted);
+        font-size: 9px;
+        margin-top: 5px;
+      }
+      .playlist {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: #ffffff07;
+        border: 1px solid #ffffff0b;
+        border-radius: 11px;
+        padding: 10px;
+      }
+      .item .meta {
+        min-width: 0;
+        flex: 1;
+      }
+      .item b {
+        font-size: 11px;
+        display: block;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .item small {
+        font-size: 9px;
+        color: var(--muted);
+      }
+      .item button {
+        padding: 7px 9px;
+        font-size: 10px;
+      }
+      .pill {
+        font-size: 8px;
+        padding: 5px 7px;
+        background: #7ce4b51a;
+        color: var(--mint);
+        border-radius: 6px;
+      }
+      .notice {
+        padding: 12px;
+        border: 1px solid #d6b45c44;
+        background: #d6b45c0c;
+        border-radius: 10px;
+        color: #d9c68d;
+        font-size: 10px;
+        line-height: 1.6;
+        margin-top: 10px;
+      }
+      .status {
+        font-size: 10px;
+        color: var(--muted);
+        margin-top: 10px;
+      }
+      .success {
+        color: var(--mint);
+      }
+      .hidden {
+        display: none !important;
+      }
+      .login {
+        max-width: 380px;
+        margin: 12vh auto;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 28px;
+      }
+      .login h2 {
+        font: 600 22px "Space Grotesk";
+        margin: 12px 0 8px;
+      }
+      .mini {
+        font-size: 9px;
+        color: var(--muted);
+      }
+      .file-row {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .divider {
+        border: 0;
+        border-top: 1px solid var(--line);
+        margin: 17px 0;
+      }
+      .toolbar {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+      .toolbar input,
+      .toolbar select {
+        background: #061a16;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        color: white;
+        padding: 9px;
+      }
+      .toolbar input {
+        flex: 1;
+      }
+      .toast {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        z-index: 20;
+        width: min(330px, calc(100% - 40px));
+        background: #10362b;
+        border: 1px solid #7ce4b555;
+        border-radius: 13px;
+        padding: 13px;
+        font-size: 11px;
+        transform: translateY(140%);
+        transition: 0.25s;
+      }
+      .toast.show {
+        transform: translateY(0);
+      }
+      @media (max-width: 850px) {
+        body {
+          padding: 14px;
+        }
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .header {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .row {
+          grid-template-columns: 1fr;
+        }
+        .stats {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 430px) {
+        .card {
+          padding: 16px;
+        }
+        .stats {
+          gap: 6px;
+        }
+        .stat {
+          padding: 10px;
+        }
+        .stat b {
+          font-size: 20px;
+        }
+        .item {
+          flex-wrap: wrap;
+        }
+        .toolbar {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login" id="login">
+      <div class="logo">◉</div>
+      <h2>Studio Admin</h2>
+      <p class="muted">Masuk untuk mengelola siaran YAPIKA FM 107.8.</p>
+      <div class="field">
+        <label for="pin">PIN OPERATOR</label
+        ><input
+          id="pin"
+          type="password"
+          autocomplete="current-password"
+          placeholder="Masukkan PIN"
+        />
+      </div>
+      <button class="btn primary" id="loginBtn">Buka studio</button>
+      <p class="status" id="loginStatus">
+        Gunakan PIN backend jika endpoint sudah dikonfigurasi.
+      </p>
+    </div>
+    <div class="wrap hidden" id="app">
+      <header class="header">
+        <div class="brand">
+          <div class="logo">◉</div>
+          <div>
+            <h1>YAPIKA FM · STUDIO CONTROL</h1>
+            <p>BROADCAST MANAGEMENT CONSOLE</p>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn" href="index.html">↗ Lihat radio</a
+          ><button class="btn" id="logout">Keluar</button>
+        </div>
+      </header>
+      <section class="card">
+        <h2><span>▦</span> Ringkasan siaran</h2>
+        <div class="stats">
+          <div class="stat">
+            <small>TOTAL KUNJUNGAN</small><b id="visits">0</b
+            ><span>Setiap sesi submit nama</span>
+          </div>
+          <div class="stat">
+            <small>PENGUNJUNG UNIK</small><b id="uniqueVisitors">0</b
+            ><span>Session ID anonim unik</span>
+          </div>
+          <div class="stat">
+            <small>PENDENGAR AKTIF</small><b id="activeListeners">0</b>
+          </div>
+          <div class="stat">
+            <small>JUMLAH TRACK</small><b id="totalTracks">0</b>
+          </div>
+          <div class="stat">
+            <small>STATUS STUDIO</small
+            ><b id="studioStatus" style="font-size: 16px">STANDBY</b>
+          </div>
+        </div>
+        <p class="muted" id="connection">
+          Belum ada backend. Mode lokal hanya untuk demo browser ini.
+        </p>
+      </section>
+      <div class="layout">
+        <div>
+          <section class="card">
+            <h2><span>♫</span> Kontrol siaran</h2>
+            <div class="field">
+              <label for="playSelect">PILIH TRACK</label
+              ><select id="playSelect"></select>
+            </div>
+            <div class="actions">
+              <button class="btn primary" id="play">▶ Putar</button
+              ><button class="btn" id="pause">Ⅱ Jeda</button
+              ><button class="btn red" id="stop">■ Hentikan</button>
+            </div>
+            <hr class="divider" />
+            <div class="field">
+              <label for="volume">VOLUME SIARAN <b id="volLabel">85%</b></label
+              ><input id="volume" type="range" min="0" max="100" value="85" />
+            </div>
+            <label class="muted"
+              ><input type="checkbox" id="autoNext" checked /> Lanjut otomatis
+              ke track berikutnya</label
+            ><label class="muted" style="display: block; margin-top: 8px"
+              ><input type="checkbox" id="insertJingle" checked /> Sisipkan
+              Jingle/Station ID setiap blok program</label
+            >
+            <p class="notice">
+              Perintah dikirim ke backend. Browser pengunjung dapat memblokir
+              autoplay hingga pengunjung berinteraksi sekali dengan halaman.
+            </p>
+            <div class="status" id="broadcastStatus"></div>
+          </section>
+          <section class="card">
+            <h2>
+              <span>＋</span>
+              <span id="trackFormTitle" style="color: inherit"
+                >Tambah audio ke playlist</span
+              >
+            </h2>
+            <input type="hidden" id="editId" />
+            <div class="field">
+              <label for="title">NAMA TRACK</label
+              ><input
+                id="title"
+                maxlength="120"
+                placeholder="Contoh: Jingle YAPIKA FM"
+              />
+            </div>
+            <div class="field">
+              <label for="category">KATEGORI</label
+              ><select id="category">
+              <option value="program">Program / Lagu / Kajian</option>
+              <option value="jingle">Jingle / Station ID</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="url">URL AUDIO HTTPS</label
+              ><input
+                id="url"
+                type="url"
+                placeholder="https://cdn.example.com/audio.mp3"
+              />
+              <p class="mini">
+              Gunakan URL HTTPS langsung ke file audio yang dapat diakses
+              publik. File dari komputer admin tidak digunakan.
+              </p>
+            </div>
+            <div class="actions">
+              <button class="btn primary" id="addTrack">
+                ＋ Tambahkan track</button
+              ><button class="btn hidden" id="cancelEdit">Batal edit</button>
+            </div>
+            <div class="status" id="trackStatus"></div>
+          </section>
+          <section class="card">
+            <h2><span>☷</span> Daftar playlist</h2>
+            <div class="toolbar">
+              <input id="trackSearch" placeholder="Cari track..." /><select
+                id="trackFilter"
+              >
+                <option value="">Semua kategori</option>
+                <option value="program">Program / Lagu / Kajian</option>
+                <option value="jingle">Jingle / Station ID</option>
+              </select>
+            </div>
+            <div class="playlist" id="playlist"></div>
+          </section>
+        </div>
+        <div>
+          <section class="card">
+            <h2><span>✦</span> Salam & WhatsApp</h2>
+            <p class="muted">
+              Tulis pesan, buka WhatsApp untuk kirim manual, lalu publikasikan
+              pop-up arsip salam hanya setelah pesan dikirim. Tidak ada pengiriman DM
+              otomatis.
+            </p>
+            <div class="field">
+              <label for="senderName">NAMA PENGIRIM SALAM</label
+              ><input
+                id="senderName"
+                maxlength="80"
+                placeholder="YAPIKA FM"
+              />
+            </div>
+            <div class="field">
+              <label for="waNumber"
+                >NOMOR WHATSAPP UNTUK PENGUNJUNG (FORMAT 62...)</label
+              ><input
+                id="waNumber"
+                maxlength="20"
+                inputmode="tel"
+                placeholder="6281332964445"
+              />
+            </div>
+            <div class="field">
+              <label for="message">ISI PESAN SALAM</label
+              ><textarea
+                id="message"
+                maxlength="500"
+                placeholder="Assalamu’alaikum, salam hangat untuk seluruh pendengar YAPIKA FM..."
+              ></textarea>
+            </div>
+            <div class="actions">
+              <button class="btn" id="waPreview">↗ Buka WhatsApp</button
+              ><button class="btn primary" id="publishMessage">
+                Publikasikan Notifikasi
+              </button>
+              <button class="btn red" id="resetMessages">
+                Reset riwayat salam
+              </button>
+            </div>
+            <div class="status" id="messageStatus"></div>
+            <div class="playlist" id="adminMessages"></div>
+          </section>
+          <section class="card">
+            <h2><span>⚙</span> Integrasi & pengaturan</h2>
+            <div class="field">
+              <label for="apiUrl">GOOGLE APPS SCRIPT WEB APP URL</label
+              ><input
+                id="apiUrl"
+                type="url"
+                placeholder="https://script.google.com/macros/s/.../exec"
+              />
+              <p class="mini">
+                Nilai di sini hanya berlaku di browser admin ini. Agar halaman
+                pengunjung di perangkat/browser lain tersambung, isi URL yang
+                sama pada <code>config.js</code> lalu unggah ulang.
+              </p>
+            </div>
+            <div class="actions">
+              <button class="btn primary" id="saveApi">Simpan endpoint</button
+              ><button class="btn" id="testApi">Uji koneksi</button>
+            </div>
+            <div class="field" style="margin-top: 17px">
+              <label for="pollInterval">INTERVAL POLLING (DETIK)</label
+              ><input
+                id="pollInterval"
+                type="number"
+                min="3"
+                max="60"
+                value="5"
+              />
+            </div>
+            <div class="field">
+              <label for="stationName">NAMA STASIUN</label
+              ><input id="stationName" value="YAPIKA FM" maxlength="80" />
+            </div>
+            <div class="field">
+              <label for="tagline">TAGLINE</label
+              ><input
+                id="tagline"
+                value="Biasa Tapi Banyak Guna"
+                maxlength="120"
+              />
+            </div>
+            <p class="notice">
+              Keamanan admin wajib divalidasi oleh server. PIN lokal pada
+              browser bukan autentikasi produksi. Jangan simpan PIN rahasia di
+              HTML atau Spreadsheet terbuka.
+            </p>
+            <div class="status" id="apiStatus"></div>
+          </section>
+          <section class="card">
+            <h2><span>⇩</span> Backup / restore</h2>
+            <div class="actions">
+              <button class="btn" id="export">Unduh JSON</button
+              ><label class="btn" for="importFile">Impor JSON</label
+              ><input
+                class="hidden"
+                type="file"
+                id="importFile"
+                accept="application/json"
+              />
+            </div>
+            <p class="muted">
+              Backup mencakup playlist, pengaturan, dan state UI. File audio
+              lokal tidak disertakan.
+            </p>
+          </section>
+        </div>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="config.js"></script>
+    <script>
+      const KEY = "yapika_fm_state_v3",
+        API = "yapika_fm_api_url",
+        TOKEN = "yapika_fm_admin_token";
+      let s = load(),
+        authToken = sessionStorage.getItem(TOKEN) || "",
+        syncTimer = null;
+      function load() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(KEY));
+          if (!saved) return defaultState();
+          saved.tracks = (Array.isArray(saved.tracks) ? saved.tracks : [])
+            .filter(
+              (track) =>
+                track.source_type !== "file" &&
+                /^https:\/\//i.test(track.audio_url || track.url || ""),
+            )
+            .map((track) => ({
+              ...track,
+              track_id: track.track_id || track.id || uid("trk"),
+              audio_url: track.audio_url || track.url || "",
+              source_type: "url",
+            }));
+          return saved;
+        } catch {
+          return defaultState();
+        }
+      }
+      function defaultState() {
+        return {
+          tracks: [],
+          settings: {
+            volume: 85,
+            autoNext: true,
+            insertJingle: true,
+            stationName: "YAPIKA FM",
+            tagline: "Biasa Tapi Banyak Guna",
+            pollInterval: 5,
+            whatsappNumber: "",
+            senderName: "YAPIKA FM",
+          },
+          command: { action: "stop", trackId: null, version: 0 },
+          message: { text: "", version: 0 },
+          messages: [],
+          visitors: 0,
+          uniqueVisitors: 0,
+          activeListeners: 0,
+        };
+      }
+      const $ = (id) => document.getElementById(id);
+      function save() {
+        localStorage.setItem(KEY, JSON.stringify(s));
+        render();
+      }
+      function toast(msg) {
+        $("toast").textContent = msg;
+        $("toast").classList.add("show");
+        clearTimeout(toast.timer);
+        toast.timer = setTimeout(
+          () => $("toast").classList.remove("show"),
+          3000,
+        );
+      }
+      function uid(prefix) {
+        return (
+          prefix +
+          "_" +
+          Date.now().toString(36) +
+          "_" +
+          Math.random().toString(36).slice(2, 8)
+        );
+      }
+      function endpoint() {
+        return localStorage.getItem(API) || window.YAPIKA_CONFIG?.apiUrl || "";
+      }
+      function jsonp(url) {
+        return new Promise((resolve, reject) => {
+          const cb = "yadm_" + Math.random().toString(36).slice(2),
+            sc = document.createElement("script");
+          const tm = setTimeout(() => {
+            delete window[cb];
+            sc.remove();
+            reject(Error("Timeout backend"));
+          }, 10000);
+          window[cb] = (d) => {
+            clearTimeout(tm);
+            delete window[cb];
+            sc.remove();
+            resolve(d);
+          };
+          sc.onerror = () => {
+            clearTimeout(tm);
+            delete window[cb];
+            sc.remove();
+            reject(Error("Backend tidak dapat dijangkau"));
+          };
+          sc.src = url + (url.includes("?") ? "&" : "?") + "callback=" + cb;
+          document.body.append(sc);
+        });
+      }
+      async function post(payload) {
+        const u = endpoint();
+        if (!u) throw Error("Endpoint belum dikonfigurasi");
+        payload.token = authToken;
+        const r = await fetch(u, {
+          method: "POST",
+          mode: "cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload),
+        });
+        if (!r.ok) throw Error("HTTP " + r.status);
+        const d = await r.json();
+        if (!d.ok) throw Error(d.error || "Permintaan ditolak");
+        return d;
+      }
+      async function login() {
+        const pin = $("pin").value.trim();
+        if (!pin) {
+          $("loginStatus").textContent = "PIN wajib diisi.";
+          return;
+        }
+        $("loginBtn").disabled = true;
+        try {
+          if (endpoint()) {
+            const d = await post({ action: "login", pin });
+            authToken = d.token;
+            sessionStorage.setItem(TOKEN, authToken);
+            $("loginStatus").textContent = "Autentikasi server berhasil.";
+          } else {
+            const localPin = localStorage.getItem("yapika_fm_admin_pin") || "";
+            if (localPin && pin !== localPin) throw Error("PIN tidak sesuai");
+            if (!localPin && pin !== "2961078") throw Error("PIN tidak sesuai");
+          }
+          openApp();
+        } catch (e) {
+          $("loginStatus").textContent = e.message;
+        } finally {
+          $("loginBtn").disabled = false;
+        }
+      }
+      function openApp() {
+        $("login").classList.add("hidden");
+        $("app").classList.remove("hidden");
+        render();
+        setupPolling();
+      }
+      $("loginBtn").onclick = login;
+      $("pin").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") login();
+      });
+      $("logout").onclick = () => {
+        authToken = "";
+        sessionStorage.removeItem(TOKEN);
+        location.reload();
+      };
+      function render() {
+        $("visits").textContent = s.visitors || 0;
+        $("uniqueVisitors").textContent = s.uniqueVisitors || 0;
+        $("activeListeners").textContent = s.activeListeners || 0;
+        $("totalTracks").textContent = (s.tracks || []).length;
+        $("studioStatus").textContent =
+          s.command?.action === "play"
+            ? "ON AIR"
+            : s.command?.action === "pause"
+              ? "PAUSED"
+              : "STANDBY";
+        $("volume").value = s.settings?.volume ?? 85;
+        $("volLabel").textContent = $("volume").value + "%";
+        $("autoNext").checked = s.settings?.autoNext !== false;
+        $("insertJingle").checked = s.settings?.insertJingle !== false;
+        if (document.activeElement !== $("waNumber"))
+          $("waNumber").value = s.settings?.whatsappNumber || "";
+        if (document.activeElement !== $("senderName"))
+          $("senderName").value = s.settings?.senderName || "YAPIKA FM";
+        const sel = $("playSelect"),
+          old = sel.value;
+        sel.innerHTML = "";
+        (s.tracks || []).forEach((t) => {
+          const o = document.createElement("option");
+          o.value = t.track_id || t.id;
+          o.textContent =
+            t.title + (t.category === "jingle" ? " · Jingle" : "");
+          sel.append(o);
+        });
+        if ([...sel.options].some((o) => o.value === old)) sel.value = old;
+        const q = ($("trackSearch").value || "").toLowerCase(),
+          filter = $("trackFilter").value,
+          list = $("playlist");
+        list.innerHTML = "";
+        (s.tracks || [])
+          .filter(
+            (t) =>
+              (!q || (t.title || "").toLowerCase().includes(q)) &&
+              (!filter || t.category === filter),
+          )
+          .forEach((t) => {
+            const i = s.tracks.indexOf(t),
+              el = document.createElement("div");
+            el.className = "item";
+            el.innerHTML =
+              '<div class="meta"><b></b><small></small></div><span class="pill"></span><button class="btn copy">Salin</button><button class="btn edit">Edit</button><button class="btn up">↑</button><button class="btn down">↓</button><button class="btn red del">Hapus</button>';
+            el.querySelector("b").textContent = t.title;
+            el.querySelector("small").textContent =
+              (t.category === "jingle" ? "JINGLE" : "PROGRAM") +
+              " · " +
+              (t.audio_url ? "URL HTTPS" : "SUMBER BELUM VALID");
+            el.querySelector(".pill").textContent =
+              t.category === "jingle" ? "JINGLE" : "PROGRAM";
+            el.querySelector(".edit").onclick = () => editTrack(i);
+            el.querySelector(".copy").onclick = () => duplicateTrack(i);
+            el.querySelector(".up").onclick = () => move(i, -1);
+            el.querySelector(".down").onclick = () => move(i, 1);
+            el.querySelector(".del").onclick = () => removeTrack(i);
+            list.append(el);
+          });
+        if (!list.children.length)
+          list.innerHTML = '<p class="muted">Tidak ada track yang cocok.</p>';
+        const messages = Array.isArray(s.messages) ? s.messages : [];
+        const adminMessages = $("adminMessages");
+        adminMessages.replaceChildren();
+        if (!messages.length) {
+          const empty = document.createElement("p");
+          empty.className = "muted";
+          empty.textContent = "Belum ada riwayat salam.";
+          adminMessages.append(empty);
+        } else {
+          messages.slice().reverse().slice(0, 5).forEach((message) => {
+            const row = document.createElement("div");
+            row.className = "item";
+            const content = document.createElement("div");
+            content.className = "meta";
+            const name = document.createElement("b");
+            name.textContent = message.senderName || "YAPIKA FM";
+            const text = document.createElement("small");
+            text.textContent = message.text || "";
+            content.append(name, text);
+            row.append(content);
+            adminMessages.append(row);
+          });
+        }
+        $("apiUrl").value = endpoint();
+        $("connection").textContent = endpoint()
+          ? "Endpoint tersimpan. Sinkronisasi mengikuti hasil login dan backend."
+          : "Belum ada backend. Mode lokal hanya menyimpan data di browser ini.";
+      }
+      async function syncSave(next) {
+        localStorage.setItem(KEY, JSON.stringify(s));
+        render();
+        if (!endpoint()) return true;
+        try {
+          await post({ action: "saveState", state: s });
+          $("broadcastStatus").textContent = "Sinkronisasi backend berhasil.";
+          $("broadcastStatus").className = "status success";
+          return true;
+        } catch (e) {
+          $("broadcastStatus").textContent = "Sinkronisasi gagal: " + e.message;
+          $("broadcastStatus").className = "status";
+          return false;
+        }
+      }
+      function move(i, d) {
+        const n = i + d;
+        if (n < 0 || n >= s.tracks.length) return;
+        s.tracks[i].sort_order = n;
+        s.tracks[n].sort_order = i;
+        [s.tracks[i], s.tracks[n]] = [s.tracks[n], s.tracks[i]];
+        save();
+        syncSave();
+      }
+      function duplicateTrack(i) {
+        const original = s.tracks[i];
+        const copy = {
+          ...original,
+          track_id: uid("trk"),
+          title: (original.title || "Track") + " (salinan)",
+          sort_order: i + 1,
+        };
+        s.tracks.splice(i + 1, 0, copy);
+        s.tracks.forEach((track, index) => {
+          track.sort_order = index;
+        });
+        save();
+        syncSave();
+        toast("Salinan track ditambahkan. Atur posisinya dengan tombol ↑/↓.");
+      }
+      function removeTrack(i) {
+        if (
+          !confirm('Hapus track "' + (s.tracks[i].title || "tanpa nama") + '"?')
+        )
+          return;
+        s.tracks.splice(i, 1);
+        save();
+        syncSave();
+      }
+      function editTrack(i) {
+        const t = s.tracks[i];
+        $("editId").value = t.track_id || t.id;
+        $("trackFormTitle").textContent = "Edit track";
+        $("title").value = t.title;
+        $("category").value = t.category === "jingle" ? "jingle" : "program";
+        $("url").value = t.audio_url || "";
+        $("addTrack").textContent = "Simpan perubahan";
+        $("cancelEdit").classList.remove("hidden");
+      }
+      $("cancelEdit").onclick = resetTrackForm;
+      function resetTrackForm() {
+        $("editId").value = "";
+        $("trackFormTitle").textContent = "Tambah audio ke playlist";
+        $("title").value = "";
+        $("category").value = "program";
+        $("url").value = "";
+        $("addTrack").textContent = "＋ Tambahkan track";
+        $("cancelEdit").classList.add("hidden");
+      }
+      $("addTrack").onclick = () => {
+        const title = $("title").value.trim();
+        const url = $("url").value.trim();
+        if (!title) {
+          $("trackStatus").textContent = "Nama track wajib diisi.";
+          return;
+        }
+        if (!/^https:\/\/[^ ]+\.[^ ]+/i.test(url)) {
+          $("trackStatus").textContent =
+            "Gunakan URL HTTPS publik yang valid.";
+          return;
+        }
+        const id = $("editId").value,
+          track = {
+            track_id: id || uid("trk"),
+            title,
+            category: $("category").value,
+            source_type: "url",
+            audio_url: url,
+            duration: "",
+            sort_order: s.tracks.length,
+            is_active: true,
+          };
+        if (id) {
+          const i = s.tracks.findIndex((t) => (t.track_id || t.id) == id);
+          if (i >= 0) s.tracks[i] = track;
+        } else s.tracks.push(track);
+        save();
+        syncSave();
+        resetTrackForm();
+        toast("Track tersimpan");
+      };
+      $("trackSearch").oninput = render;
+      $("trackFilter").onchange = render;
+      $("play").onclick = () => {
+        if (!s.tracks.length) return toast("Playlist kosong");
+        const trackId =
+          $("playSelect").value || s.tracks[0].track_id || s.tracks[0].id;
+        const selected = s.tracks.find(
+          (track) => String(track.track_id || track.id) === String(trackId),
+        );
+        if (!selected || !/^https:\/\//i.test(selected.audio_url || "")) {
+          $("broadcastStatus").textContent =
+            "Track harus memakai URL HTTPS publik.";
+          return;
+        }
+        s.command = {
+          action: "play",
+          trackId,
+          volume: +$("volume").value,
+          version: Date.now(),
+        };
+        syncSave();
+      };
+      $("pause").onclick = () => {
+        s.command = {
+          action: "pause",
+          trackId: s.command?.trackId || null,
+          volume: +$("volume").value,
+          version: Date.now(),
+        };
+        syncSave();
+      };
+      $("stop").onclick = () => {
+        s.command = {
+          action: "stop",
+          trackId: null,
+          volume: +$("volume").value,
+          version: Date.now(),
+        };
+        syncSave();
+      };
+      $("volume").oninput = () => {
+        $("volLabel").textContent = $("volume").value + "%";
+        s.settings.volume = +$("volume").value;
+        syncSave();
+      };
+      $("autoNext").onchange = () => {
+        s.settings.autoNext = $("autoNext").checked;
+        syncSave();
+      };
+      $("insertJingle").onchange = () => {
+        s.settings.insertJingle = $("insertJingle").checked;
+        syncSave();
+      };
+      $("waPreview").onclick = () => {
+        const n = $("waNumber").value.replace(/\D/g, ""),
+          msg = $("message").value.trim();
+        if (!n || n.length < 8 || !msg)
+          return toast("Isi nomor WhatsApp dan pesan.");
+        window.open(
+          "https://wa.me/" + n + "?text=" + encodeURIComponent(msg),
+          "_blank",
+          "noopener",
+        );
+      };
+      $("waNumber").onchange = () => {
+        s.settings.whatsappNumber = $("waNumber").value.replace(/\D/g, "").slice(0, 20);
+        syncSave();
+      };
+      $("senderName").onchange = () => {
+        s.settings.senderName = $("senderName").value.trim().slice(0, 80) || "YAPIKA FM";
+        syncSave();
+      };
+      $("publishMessage").onclick = async () => {
+        const msg = $("message").value.trim();
+        if (!msg) return toast("Isi pesan terlebih dahulu.");
+        const senderName = $("senderName").value.trim().slice(0, 80) || "YAPIKA FM";
+        const messageId = uid("msg");
+        const publishedAt = new Date().toISOString();
+        s.settings.whatsappNumber = $("waNumber").value.replace(/\D/g, "").slice(0, 20);
+        s.settings.senderName = senderName;
+        s.message = {
+          message_id: messageId,
+          id: messageId,
+          text: msg,
+          version: Date.now(),
+          senderName,
+          createdBy: senderName,
+          publishedAt,
+        };
+        s.messages = Array.isArray(s.messages) ? s.messages : [];
+        s.messages.push({ id: messageId, text: msg, senderName, publishedAt });
+        s.messages = s.messages.slice(-300);
+        const synced = await syncSave();
+        $("messageStatus").textContent = endpoint()
+          ? synced
+            ? "Salam-salam berhasil dipublikasikan."
+            : "Salam belum berhasil dipublikasikan ke backend."
+          : "Salam disimpan di browser ini saja; sambungkan backend untuk perangkat lain.";
+      };
+      $("resetMessages").onclick = async () => {
+        if (!confirm("Hapus seluruh riwayat salam-salam yang sudah dipublikasikan?")) return;
+        try {
+          if (endpoint()) await post({ action: "resetMessages" });
+          s.messages = [];
+          s.message = { text: "", version: Date.now() };
+          save();
+          $("messageStatus").textContent = "Riwayat salam berhasil direset.";
+        } catch (error) {
+          $("messageStatus").textContent = "Gagal mereset riwayat: " + error.message;
+        }
+      };
+      $("saveApi").onclick = () => {
+        const u = $("apiUrl").value.trim();
+        if (
+          u &&
+          !/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/i.test(u)
+        )
+          return ($("apiStatus").textContent =
+            "URL Google Apps Script tidak valid.");
+        localStorage.setItem(API, u);
+        $("apiStatus").textContent = "Endpoint disimpan.";
+        render();
+      };
+      $("testApi").onclick = async () => {
+        if (!endpoint())
+          return ($("apiStatus").textContent = "Endpoint belum diisi.");
+        try {
+          const d = await jsonp(endpoint() + "?action=state");
+          $("apiStatus").textContent = d?.ok
+            ? "Koneksi berhasil: backend menjawab."
+            : "Backend menjawab tetapi state tidak valid.";
+          if (d?.ok) {
+            applyBackend(d.state);
+          }
+        } catch (e) {
+          $("apiStatus").textContent = e.message;
+        }
+      };
+      function applyBackend(remote) {
+        if (!remote) return;
+        s = { ...s, ...remote };
+        if (Array.isArray(remote.tracks)) s.tracks = remote.tracks;
+        save();
+      }
+      async function setupPolling() {
+        clearInterval(syncTimer);
+        const secs = Math.max(3, +($("pollInterval").value || 5));
+        syncTimer = setInterval(async () => {
+          if (!endpoint()) return;
+          try {
+            const d = await jsonp(endpoint() + "?action=state");
+            if (d?.ok) applyBackend(d.state);
+            $("connection").textContent =
+              "Terhubung · Sinkronisasi backend aktif";
+          } catch {
+            $("connection").textContent =
+              "Tidak terhubung · backend tidak dapat dijangkau";
+          }
+        }, secs * 1000);
+      }
+      $("pollInterval").onchange = () => {
+        s.settings.pollInterval = +$("pollInterval").value;
+        save();
+        syncSave();
+        setupPolling();
+      };
+      $("stationName").onchange = () => {
+        s.settings.stationName = $("stationName").value.trim() || "YAPIKA FM";
+        syncSave();
+      };
+      $("tagline").onchange = () => {
+        s.settings.tagline =
+          $("tagline").value.trim() || "Biasa Tapi Banyak Guna";
+        syncSave();
+      };
+      $("export").onclick = () => {
+        const blob = new Blob([JSON.stringify(s, null, 2)], {
+            type: "application/json",
+          }),
+          a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "yapika-fm-backup.json";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      };
+      $("importFile").onchange = async (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        try {
+          const d = JSON.parse(await f.text());
+          if (!Array.isArray(d.tracks)) throw Error();
+          d.tracks = d.tracks
+            .filter((track) => /^https:\/\//i.test(track.audio_url || track.url || ""))
+            .map((track) => ({
+              ...track,
+              track_id: track.track_id || track.id || uid("trk"),
+              audio_url: track.audio_url || track.url,
+              source_type: "url",
+            }));
+          if (!confirm("Timpa konfigurasi saat ini dengan backup ini?")) return;
+          s = d;
+          save();
+          await syncSave();
+          toast("Backup berhasil dipulihkan");
+        } catch {
+          toast("File backup tidak valid");
+        }
+        e.target.value = "";
+      };
+    </script>
+  </body>
+</html>

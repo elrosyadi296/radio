@@ -1,0 +1,1229 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#061614" />
+    <meta
+      name="description"
+      content="Dengarkan YAPIKA FM 107.8, radio pendidikan pesantren dengan tagline Biasa Tapi Banyak Guna. Berlokasi di Kompleks Ponpes Al-Istiqomah, Tanjungsari, Petanahan."
+    />
+    <meta
+      name="keywords"
+      content="YAPIKA FM, YAPIKA FM 107.8, radio Petanahan, radio pesantren, radio pendidikan, Tanjungsari, Al-Istiqomah"
+    />
+    <meta name="author" content="YAPIKA FM 107.8" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="googlebot" content="index,follow" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:site_name" content="YAPIKA FM 107.8" />
+    <meta
+      property="og:title"
+      content="YAPIKA FM 107.8 — Biasa Tapi Banyak Guna"
+    />
+    <meta
+      property="og:description"
+      content="Radio pendidikan pesantren dari Kompleks Ponpes Al-Istiqomah, Tanjungsari, Petanahan."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="YAPIKA FM 107.8 — Biasa Tapi Banyak Guna"
+    />
+    <meta
+      name="twitter:description"
+      content="Radio pendidikan pesantren dari Kompleks Ponpes Al-Istiqomah, Tanjungsari, Petanahan."
+    />
+    <title>YAPIKA FM 107.8 | Radio Pendidikan Pesantren Petanahan</title>
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="./favicon/favicon.ico"
+      sizes="any"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="./favicon/favicon-16x16.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./favicon/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="48x48"
+      href="./favicon/favicon-48x48.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="96x96"
+      href="./favicon/favicon-96x96.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="192x192"
+      href="./favicon/favicon-192x192.png"
+    />
+    <link rel="manifest" href="./manifest.json" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "RadioStation",
+        "name": "YAPIKA FM 107.8",
+        "alternateName": "YAPIKA FM",
+        "description": "Radio pendidikan pesantren dengan tagline Biasa Tapi Banyak Guna.",
+        "slogan": "Biasa Tapi Banyak Guna",
+        "broadcastFrequency": "107.8 MHz",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Kompleks Ponpes Al-Istiqomah, Tanjungsari",
+          "addressLocality": "Petanahan",
+          "addressRegion": "Jawa Tengah",
+          "addressCountry": "ID"
+        }
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #061614;
+        --panel: #0c2420;
+        --line: #1d4039;
+        --mint: #7ce4b5;
+        --white: #effaf5;
+        --muted: #91aaa0;
+        --gold: #e9c77b;
+        --red: #fa7777;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      .hidden {
+        display: none !important;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--white);
+        font-family: "DM Sans", sans-serif;
+        background:
+          radial-gradient(ellipse at 15% 5%, #17483a66, transparent 34%),
+          radial-gradient(ellipse at 90% 85%, #193d5366, transparent 32%),
+          var(--bg);
+        padding: 28px;
+        display: grid;
+        place-items: center;
+      }
+      .app {
+        width: min(1180px, 100%);
+        min-height: 650px;
+        border: 1px solid #ffffff14;
+        border-radius: 30px;
+        background: linear-gradient(145deg, #0b211eeb, #081916f5);
+        box-shadow: 0 24px 70px #0007;
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: 1.08fr 0.92fr;
+      }
+      .main,
+      .side {
+        display: flex;
+        flex-direction: column;
+      }
+      .main {
+        padding: 34px 42px;
+      }
+      .side {
+        padding: 34px;
+        background: linear-gradient(160deg, #102b26, #0a1d1a);
+        border-left: 1px solid var(--line);
+      }
+      .top,
+      .brand,
+      .side-head,
+      .playlist-title,
+      .visitor,
+      .now {
+        display: flex;
+        align-items: center;
+      }
+      .top,
+      .side-head,
+      .playlist-title,
+      .visitor {
+        justify-content: space-between;
+      }
+      .brand {
+        gap: 12px;
+      }
+      .logo {
+        width: 46px;
+        height: 46px;
+        border-radius: 15px;
+        background: linear-gradient(135deg, #9af0c8, #398f70);
+        display: grid;
+        place-items: center;
+        color: #06231a;
+        font-size: 23px;
+      }
+      .brand b {
+        font: 700 17px "Space Grotesk";
+      }
+      .brand small {
+        display: block;
+        color: var(--muted);
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        margin-top: 3px;
+      }
+      .status {
+        border: 1px solid #d9c17b44;
+        color: var(--gold);
+        background: #e9c77b12;
+        border-radius: 99px;
+        padding: 8px 12px;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1.4px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .dot {
+        width: 7px;
+        height: 7px;
+        background: currentColor;
+        border-radius: 50%;
+      }
+      .status.live {
+        color: #ff8b8b;
+        border-color: #ff8b8b55;
+        background: #ff777714;
+      }
+      .status.offline {
+        color: var(--red);
+      }
+      .hero {
+        margin: auto 0;
+        padding: 62px 0 44px;
+      }
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: 3px;
+        color: var(--mint);
+        font-weight: 800;
+      }
+      .hero h1 {
+        font: 700 clamp(54px, 7vw, 88px)/0.98 "Space Grotesk";
+        letter-spacing: -5px;
+        margin: 18px 0 14px;
+      }
+      .hero h1 span {
+        color: var(--mint);
+      }
+      .tagline {
+        color: #b2c7bd;
+        font-size: 15px;
+      }
+      .frequency {
+        margin-top: 30px;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .frequency strong {
+        color: var(--white);
+        font-size: 13px;
+      }
+      .now {
+        gap: 16px;
+        border-top: 1px solid var(--line);
+        padding-top: 24px;
+      }
+      .art {
+        width: 60px;
+        height: 60px;
+        flex: none;
+        border-radius: 18px;
+        background: linear-gradient(135deg, #204d40, #132d29);
+        display: grid;
+        place-items: center;
+        color: var(--mint);
+        font-size: 25px;
+      }
+      .now small {
+        font-size: 10px;
+        letter-spacing: 1.6px;
+        color: var(--mint);
+        font-weight: 800;
+      }
+      .now h3 {
+        font-size: 16px;
+        margin: 5px 0 0;
+        max-width: 380px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .audio-timer {
+        display: block;
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 10px;
+        font-variant-numeric: tabular-nums;
+      }
+      .side-head h2 {
+        font: 600 17px "Space Grotesk";
+        margin: 0;
+      }
+      .clock {
+        font: 600 12px "Space Grotesk";
+        color: var(--muted);
+      }
+      .visual {
+        height: 205px;
+        border: 1px solid #ffffff0d;
+        border-radius: 22px;
+        background:
+          radial-gradient(circle at 50% 60%, #2c7155aa, transparent 54%),
+          linear-gradient(145deg, #183b32, #0a1d1a);
+        display: grid;
+        place-items: center;
+        position: relative;
+        overflow: hidden;
+        margin-top: 25px;
+      }
+      .visual canvas {
+        width: min(440px, 85%);
+        height: 125px;
+        z-index: 1;
+      }
+      .visual-label {
+        position: absolute;
+        bottom: 15px;
+        color: #9dbbb0;
+        font-size: 9px;
+        letter-spacing: 2px;
+        font-weight: 700;
+      }
+      .playlist-title {
+        margin: 25px 0 12px;
+      }
+      .playlist-title b {
+        font-size: 12px;
+      }
+      .playlist-title span {
+        font-size: 10px;
+        color: var(--muted);
+      }
+      .tracks {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        max-height: 190px;
+        overflow: auto;
+      }
+      .tracks li {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 11px 12px;
+        border: 1px solid #ffffff0b;
+        border-radius: 13px;
+        background: #ffffff05;
+      }
+      .track-icon {
+        width: 30px;
+        height: 30px;
+        border-radius: 10px;
+        background: #7ce4b51a;
+        color: var(--mint);
+        display: grid;
+        place-items: center;
+      }
+      .track-text {
+        min-width: 0;
+        flex: 1;
+      }
+      .track-text b,
+      .track-text small {
+        display: block;
+      }
+      .track-text b {
+        font-size: 11px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .track-text small {
+        font-size: 9px;
+        color: var(--muted);
+      }
+      .tag {
+        font-size: 8px;
+        color: var(--mint);
+        background: #7ce4b514;
+        padding: 5px 7px;
+        border-radius: 6px;
+      }
+      .empty {
+        text-align: center;
+        color: var(--muted);
+        justify-content: center;
+        font-size: 11px;
+        padding: 25px 8px;
+        border: 1px dashed var(--line);
+      }
+      .visitor {
+        margin-top: auto;
+        padding-top: 20px;
+        border-top: 1px solid var(--line);
+        gap: 10px;
+      }
+      .visitor p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 10px;
+      }
+      .visitor strong {
+        display: block;
+        font-size: 12px;
+        margin-top: 4px;
+      }
+      .listener-count {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        margin-top: 7px;
+        color: var(--mint);
+        font-size: 10px;
+      }
+      .listener-count i {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+      .change {
+        background: transparent;
+        border: 1px solid var(--line);
+        color: var(--mint);
+        border-radius: 9px;
+        padding: 8px 10px;
+        font: 600 10px inherit;
+        cursor: pointer;
+      }
+      .footer {
+        font-size: 9px;
+        color: #68877b;
+        margin-top: 20px;
+        letter-spacing: 0.4px;
+      }
+      .admin-link {
+        color: #739488;
+        text-decoration: none;
+        font-size: 10px;
+      }
+      .admin-link:hover {
+        color: var(--mint);
+      }
+      .modal {
+        position: fixed;
+        inset: 0;
+        background: #020c0aeb;
+        backdrop-filter: blur(14px);
+        display: grid;
+        place-items: center;
+        padding: 20px;
+        z-index: 10;
+      }
+      .modal.hidden {
+        display: none;
+      }
+      .welcome {
+        width: min(410px, 100%);
+        background: #0d2722;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: 30px;
+        box-shadow: 0 24px 70px #0007;
+      }
+      .welcome h2 {
+        font: 600 25px "Space Grotesk";
+        margin: 20px 0 8px;
+      }
+      .welcome p {
+        font-size: 12px;
+        line-height: 1.7;
+        color: var(--muted);
+        margin: 0 0 22px;
+      }
+      .welcome label {
+        font-size: 10px;
+        color: var(--muted);
+        display: block;
+        margin-bottom: 7px;
+      }
+      .welcome input {
+        width: 100%;
+        padding: 13px 14px;
+        border-radius: 11px;
+        border: 1px solid var(--line);
+        background: #061a16;
+        color: white;
+        font: inherit;
+        outline: none;
+      }
+      .welcome input:focus {
+        border-color: var(--mint);
+      }
+      .primary {
+        width: 100%;
+        border: 0;
+        background: var(--mint);
+        color: #08251b;
+        padding: 13px;
+        border-radius: 11px;
+        font-weight: 800;
+        margin-top: 13px;
+        cursor: pointer;
+      }
+      .message-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        display: grid;
+        place-items: center;
+        padding: 18px;
+        background: #020c0aeb;
+        backdrop-filter: blur(12px);
+      }
+      .message-modal.hidden {
+        display: none;
+      }
+      .message-panel {
+        width: min(560px, 100%);
+        max-height: min(82vh, 720px);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        background: #0d2722;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        box-shadow: 0 24px 70px #0009;
+      }
+      .message-panel header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 18px 20px;
+        border-bottom: 1px solid var(--line);
+      }
+      .message-panel h2 {
+        margin: 0;
+        font: 600 18px "Space Grotesk";
+      }
+      .message-panel header button {
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: transparent;
+        color: var(--white);
+        padding: 8px 11px;
+        cursor: pointer;
+      }
+      .message-list {
+        overflow: auto;
+        padding: 14px 18px;
+      }
+      .message-card {
+        padding: 14px;
+        margin-bottom: 10px;
+        border: 1px solid #ffffff12;
+        border-radius: 13px;
+        background: #ffffff06;
+      }
+      .message-card b {
+        color: var(--mint);
+        font-size: 12px;
+      }
+      .message-card time {
+        float: right;
+        color: var(--muted);
+        font-size: 9px;
+      }
+      .message-card p {
+        margin: 8px 0 0;
+        font-size: 12px;
+        line-height: 1.65;
+        white-space: pre-wrap;
+      }
+      .message-empty {
+        padding: 25px 10px;
+        color: var(--muted);
+        text-align: center;
+        font-size: 12px;
+      }
+      .message-contact {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 18px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .message-contact a {
+        color: var(--mint);
+        text-decoration: none;
+        font-weight: 700;
+      }
+      @media (max-width: 800px) {
+        body {
+          padding: 12px;
+          display: block;
+        }
+        .app {
+          grid-template-columns: 1fr;
+          min-height: calc(100vh - 24px);
+          border-radius: 22px;
+        }
+        .main {
+          padding: 24px 22px 18px;
+        }
+        .side {
+          padding: 22px;
+          border-left: 0;
+          border-top: 1px solid var(--line);
+        }
+        .hero {
+          padding: 55px 0 38px;
+        }
+        .hero h1 {
+          font-size: 64px;
+        }
+        .visual {
+          height: 175px;
+        }
+        .tracks {
+          max-height: 160px;
+        }
+        .visitor {
+          margin-top: 22px;
+        }
+        .footer {
+          margin-top: 15px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <main class="main">
+        <header class="top">
+          <div class="brand">
+            <div class="logo">◉</div>
+            <div><b>YAPIKA FM</b><small>DIGITAL BROADCAST</small></div>
+          </div>
+          <div class="status" id="status">
+            <i class="dot"></i><span>STANDBY</span>
+          </div>
+        </header>
+        <section class="hero">
+          <div class="eyebrow">FREQUENCY • 107.8 MHz</div>
+          <h1>YAPIKA<br /><span>FM.</span></h1>
+          <p class="tagline">“Biasa Tapi Banyak Guna”</p>
+          <div class="frequency">
+            ◉ <strong>107.8 FM</strong> <span>·</span> Ruang Dengar Digital
+          </div>
+        </section>
+        <section class="now">
+          <div class="art">♫</div>
+          <div>
+            <small id="track-state">MENUNGGU SIARAN</small>
+            <h3 id="track-name">Studio sedang bersiap mengudara</h3>
+            <span class="audio-timer" id="audio-timer">--:-- / --:--</span>
+          </div>
+        </section>
+        <div class="footer">
+          KOMPLEKS PONPES AL-ISTIQOMAH · TANJUNGSARI, PETANAHAN
+        </div>
+      </main>
+      <aside class="side">
+        <div class="side-head">
+          <h2>Ruang Siaran</h2>
+          <div style="text-align: right">
+            <span class="clock" id="clock">00:00:00 WIB</span>
+            <span class="listener-count"><i></i><span id="active-listeners">0 pendengar aktif</span></span>
+          </div>
+        </div>
+        <div class="visual" id="visual">
+          <canvas id="visualizer" aria-label="Visualisasi audio"></canvas>
+          <div class="visual-label">YAPIKA FM · AUDIO VISUALIZER</div>
+        </div>
+        <div class="playlist-title">
+          <b>Daftar Siaran</b><span id="count">0 TRACK</span>
+        </div>
+        <ul class="tracks" id="tracks">
+          <li class="empty">Daftar siaran akan tampil di sini.</li>
+        </ul>
+        <div class="visitor">
+          <div>
+            <p>ANDA TERHUBUNG SEBAGAI</p>
+            <strong id="visitor-name">Pengunjung</strong>
+            <button class="change" id="openMessages" style="margin-top: 8px">
+              Salam-salam (<span id="message-count">0</span>)
+            </button>
+          </div>
+          <button class="change" id="change">Ganti nama</button>
+        </div>
+        <div class="footer">
+          <a class="admin-link" href="admin.html">AKSES STUDIO ADMIN ↗</a
+          ><span style="float: right">YAPIKA FM 107.8</span>
+        </div>
+      </aside>
+    </div>
+    <div class="modal" id="modal">
+      <form class="welcome" id="visitor-form">
+        <div class="logo">◉</div>
+        <h2>Selamat datang.</h2>
+        <p>
+          Masukkan nama atau sapaan untuk bergabung di ruang dengar YAPIKA FM
+          107.8.
+        </p>
+        <label for="name">NAMA / SAPAAN</label
+        ><input
+          id="name"
+          maxlength="60"
+          placeholder="Contoh: Ahmad"
+          required
+          autocomplete="name"
+        /><button class="primary">Masuk ruang dengar →</button>
+      </form>
+    </div>
+    <div
+      class="message-modal hidden"
+      id="messageModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="messageTitle"
+    >
+      <section class="message-panel">
+        <header>
+          <h2 id="messageTitle">Salam-salam YAPIKA FM</h2>
+          <button id="closeMessages" aria-label="Tutup">Tutup</button>
+        </header>
+        <div class="message-list" id="messageList"></div>
+        <div class="message-contact">
+          <span id="messageContactText">Hubungi YAPIKA FM</span>
+          <a id="messageContact" href="#" target="_blank" rel="noopener"
+            >Kirim pesan WhatsApp</a
+          >
+        </div>
+      </section>
+    </div>
+    <audio id="audio" preload="metadata"></audio>
+    <script src="config.js"></script>
+    <script>
+      const KEY = "yapika_fm_state_v3",
+        API = "yapika_fm_api_url",
+        SESSION = "yapika_fm_session",
+        SEEN_MESSAGES = "yapika_fm_seen_messages";
+      let state = {
+          tracks: [],
+          settings: { volume: 85 },
+          command: { action: "stop", version: 0 },
+          message: { text: "", version: 0 },
+          messages: [],
+          activeListeners: 0,
+        },
+        lastCommand = 0,
+        audioContext = null,
+        audioSource = null,
+        analyser = null,
+        visualFrame = 0,
+        audio = document.getElementById("audio");
+      const $ = (id) => document.getElementById(id);
+      const endpoint = () =>
+        window.YAPIKA_CONFIG?.apiUrl || localStorage.getItem(API) || "";
+      function localState() {
+        try {
+          return JSON.parse(localStorage.getItem(KEY)) || state;
+        } catch {
+          return state;
+        }
+      }
+      function saveLocal(s) {
+        localStorage.setItem(KEY, JSON.stringify(s));
+      }
+      function setStatus(text, cls = "") {
+        const el = $("status");
+        el.className = "status " + cls;
+        el.lastElementChild.textContent = text;
+      }
+      function render(s) {
+        state = s || state;
+        const tracks = Array.isArray(state.tracks) ? state.tracks : [];
+        $("count").textContent = tracks.length + " TRACK";
+        $("active-listeners").textContent =
+          Math.max(0, Number(state.activeListeners) || 0) + " pendengar aktif";
+        $("tracks").innerHTML = "";
+        tracks.forEach((t) => {
+          $("tracks").insertAdjacentHTML(
+            "beforeend",
+            '<li><div class="track-icon">♫</div><div class="track-text"><b></b><small></small></div><span class="tag"></span></li>',
+          );
+          const li = $("tracks").lastElementChild;
+          li.querySelector("b").textContent = t.title;
+          li.querySelector("small").textContent =
+            t.category === "jingle" ? "Station ID / Jingle" : "Program / Lagu";
+          li.querySelector(".tag").textContent =
+            t.category === "jingle" ? "JINGLE" : "PROGRAM";
+        });
+        if (!tracks.length)
+          $("tracks").innerHTML =
+            '<li class="empty">Belum ada daftar siaran.</li>';
+        renderMessages();
+      }
+      function publishedMessages() {
+        if (Array.isArray(state.messages)) return state.messages;
+        if (state.message?.text) {
+          return [{
+            id: "legacy-" + (state.message.version || state.message.text),
+            text: state.message.text,
+            senderName: state.message.createdBy || "YAPIKA FM",
+            publishedAt: "",
+          }];
+        }
+        return [];
+      }
+      function renderMessages() {
+        const messages = publishedMessages();
+        $("message-count").textContent = String(messages.length);
+        const list = $("messageList");
+        const scrollTop = list.scrollTop;
+        list.replaceChildren();
+        if (!messages.length) {
+          const empty = document.createElement("div");
+          empty.className = "message-empty";
+          empty.textContent = "Belum ada salam yang dipublikasikan.";
+          list.append(empty);
+        } else {
+          messages.slice().reverse().forEach((message) => {
+            const card = document.createElement("article");
+            card.className = "message-card";
+            const sender = document.createElement("b");
+            sender.textContent = message.senderName || "YAPIKA FM";
+            const time = document.createElement("time");
+            const date = new Date(message.publishedAt);
+            time.textContent = Number.isNaN(date.getTime())
+              ? ""
+              : date.toLocaleString("id-ID", { dateStyle: "short", timeStyle: "short" });
+            const text = document.createElement("p");
+            text.textContent = message.text || "";
+            card.append(sender, time, text);
+            list.append(card);
+          });
+        }
+        list.scrollTop = scrollTop;
+        const number = String(state.settings?.whatsappNumber || "").replace(/\D/g, "");
+        const contact = $("messageContact");
+        if (number) {
+          contact.href = "https://wa.me/" + number;
+          contact.classList.remove("hidden");
+          $("messageContactText").textContent = "Kirim salam atau pertanyaan ke " + number;
+        } else {
+          contact.removeAttribute("href");
+          contact.classList.add("hidden");
+          $("messageContactText").textContent = "Nomor WhatsApp belum diatur oleh admin.";
+        }
+      }
+      function checkNewMessages() {
+        if (!$("modal").classList.contains("hidden")) return;
+        let seen = [];
+        try {
+          seen = JSON.parse(localStorage.getItem(SEEN_MESSAGES)) || [];
+        } catch {
+          seen = [];
+        }
+        const ids = publishedMessages().map((message, index) =>
+          String(message.id || message.message_id || message.publishedAt || index),
+        );
+        const unseen = ids.filter((id) => !seen.includes(id));
+        if (!unseen.length) return;
+        localStorage.setItem(
+          SEEN_MESSAGES,
+          JSON.stringify([...new Set([...seen, ...ids])].slice(-500)),
+        );
+        $("messageModal").classList.remove("hidden");
+      }
+      function formatTime(seconds) {
+        const total = Math.max(0, Math.floor(seconds || 0));
+        const minutes = Math.floor(total / 60);
+        return String(minutes).padStart(2, "0") + ":" + String(total % 60).padStart(2, "0");
+      }
+      function updateAudioTimer() {
+        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+          const remaining = Math.max(0, audio.duration - audio.currentTime);
+          $("audio-timer").textContent =
+            formatTime(audio.currentTime) + " / " + formatTime(audio.duration) +
+            " · sisa " + formatTime(remaining);
+        } else {
+          $("audio-timer").textContent = audio.src ? "LIVE · durasi tidak tersedia" : "--:-- / --:--";
+        }
+      }
+      function bindAudioEvents() {
+        audio.addEventListener("loadedmetadata", updateAudioTimer);
+        audio.addEventListener("durationchange", updateAudioTimer);
+        audio.addEventListener("timeupdate", updateAudioTimer);
+        audio.addEventListener("ended", () => {
+          setStatus("STANDBY");
+          $("visual").classList.remove("playing");
+          updateAudioTimer();
+        });
+        audio.addEventListener("error", () => {
+          setStatus("TRACK ERROR", "offline");
+          $("track-state").textContent = "GAGAL MEMUAT AUDIO";
+          $("track-name").textContent = "Periksa URL/akses sumber";
+        });
+      }
+      async function urlAllowsAnalysis(url) {
+        let timeout;
+        try {
+          if (new URL(url, location.href).origin === location.origin) return true;
+          const controller = new AbortController();
+          timeout = setTimeout(() => controller.abort(), 2500);
+          const response = await fetch(url, {
+            method: "HEAD",
+            mode: "cors",
+            signal: controller.signal,
+          });
+          return response.ok;
+        } catch {
+          return false;
+        } finally {
+          clearTimeout(timeout);
+        }
+      }
+      function replaceAudioElement() {
+        audio.pause();
+        if (audioSource) audioSource.disconnect();
+        if (analyser) analyser.disconnect();
+        audioSource = null;
+        analyser = null;
+        const replacement = document.createElement("audio");
+        replacement.id = "audio";
+        replacement.preload = "metadata";
+        audio.replaceWith(replacement);
+        audio = replacement;
+        bindAudioEvents();
+      }
+      async function prepareAudio(url) {
+        const canAnalyze = Boolean(window.AudioContext) && await urlAllowsAnalysis(url);
+        if (!canAnalyze && audioSource) replaceAudioElement();
+        if (canAnalyze) {
+          audio.crossOrigin = "anonymous";
+          if (!audioSource) {
+            audioContext = audioContext || new AudioContext();
+            audioSource = audioContext.createMediaElementSource(audio);
+            analyser = audioContext.createAnalyser();
+            analyser.fftSize = 128;
+            audioSource.connect(analyser);
+            analyser.connect(audioContext.destination);
+          }
+          if (audioContext.state === "suspended") {
+            await audioContext.resume();
+          }
+        } else {
+          audio.removeAttribute("crossorigin");
+        }
+        audio.src = url;
+      }
+      function drawVisualizer() {
+        const canvas = $("visualizer");
+        const ctx = canvas.getContext("2d");
+        const dpr = window.devicePixelRatio || 1;
+        const width = Math.max(1, canvas.clientWidth);
+        const height = Math.max(1, canvas.clientHeight);
+        if (canvas.width !== Math.floor(width * dpr) || canvas.height !== Math.floor(height * dpr)) {
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+        }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, width, height);
+        const count = 40;
+        const gap = 4;
+        const barWidth = (width - gap * (count - 1)) / count;
+        const frequencyData = analyser ? new Uint8Array(analyser.frequencyBinCount) : null;
+        if (analyser) analyser.getByteFrequencyData(frequencyData);
+        const isPlaying = state.command?.action === "play" && !audio.paused;
+        const time = performance.now() / 1000;
+        for (let i = 0; i < count; i++) {
+          const magnitude = frequencyData
+            ? frequencyData[Math.floor(i * frequencyData.length / count)] / 255
+            : isPlaying && !matchMedia("(prefers-reduced-motion: reduce)").matches
+              ? 0.18 + Math.abs(Math.sin(time * 3.2 + i * 0.41)) * 0.62
+              : 0.12;
+          const barHeight = Math.max(4, magnitude * (height - 12));
+          const x = i * (barWidth + gap);
+          const y = (height - barHeight) / 2;
+          ctx.fillStyle = i % 4 === 0 ? "#e9c77b" : "#7ce4b5";
+          ctx.globalAlpha = 0.45 + magnitude * 0.55;
+          ctx.fillRect(x, y, barWidth, barHeight);
+        }
+        ctx.globalAlpha = 1;
+        visualFrame = requestAnimationFrame(drawVisualizer);
+      }
+      async function tryPlay(track) {
+        const url = track?.audio_url || track?.url || track?.audioUrl || "";
+        if (!url || !/^https:\/\//i.test(url)) {
+          setStatus("STANDBY");
+          $("track-state").textContent = "SUMBER AUDIO TIDAK VALID";
+          $("track-name").textContent = "Track membutuhkan URL HTTPS publik";
+          return;
+        }
+        try {
+          if (audio.src !== url) await prepareAudio(url);
+          if (audioContext?.state === "suspended") await audioContext.resume();
+          audio.volume = Math.max(
+            0,
+            Math.min(1, (state.settings?.volume ?? 85) / 100),
+          );
+          $("track-name").textContent = track.title;
+          await audio.play();
+          setStatus("ON AIR", "live");
+          $("track-state").textContent = "SEDANG DIPUTAR";
+          $("track-name").textContent = track.title;
+          $("visual").classList.add("playing");
+        } catch (error) {
+          if (error?.name !== "NotAllowedError") {
+            setStatus("TRACK ERROR", "offline");
+            $("track-state").textContent = "GAGAL MEMUTAR AUDIO";
+            $("track-name").textContent =
+              "Periksa URL, format audio, dan akses publik";
+            return;
+          }
+          $("track-state").textContent = "MENUNGGU IZIN AUDIO";
+          $("track-name").textContent =
+            "Sentuh halaman sekali untuk mengaktifkan audio";
+        }
+      }
+      function applyCommand(c) {
+        const version = Number(c?.version) || 0;
+        if (!c || version <= lastCommand) return;
+        lastCommand = version;
+        if (c.action === "play") {
+          const t = (state.tracks || []).find(
+            (x) => String(x.track_id || x.id) === String(c.trackId),
+          );
+          if (t) {
+            tryPlay(t);
+          } else {
+            setStatus("STANDBY");
+            $("track-state").textContent = "TRACK TIDAK DITEMUKAN";
+            $("track-name").textContent =
+              "Periksa playlist bersama dan sinkronisasi backend";
+          }
+        }
+        if (c.action === "pause") {
+          audio.pause();
+          setStatus("PAUSED");
+          $("visual").classList.remove("playing");
+        }
+        if (c.action === "stop") {
+          audio.pause();
+          audio.removeAttribute("src");
+          audio.load();
+          setStatus("STANDBY");
+          $("track-name").textContent = "Studio sedang bersiap mengudara";
+          $("track-state").textContent = "MENUNGGU SIARAN";
+          $("visual").classList.remove("playing");
+          $("audio-timer").textContent = "--:-- / --:--";
+        }
+      }
+      function jsonp(url) {
+        return new Promise((resolve, reject) => {
+          const cb = "yfm_" + Math.random().toString(36).slice(2),
+            sc = document.createElement("script");
+          const timer = setTimeout(() => {
+            delete window[cb];
+            sc.remove();
+            reject(Error("Timeout backend"));
+          }, 9000);
+          window[cb] = (d) => {
+            clearTimeout(timer);
+            delete window[cb];
+            sc.remove();
+            resolve(d);
+          };
+          sc.onerror = () => {
+            clearTimeout(timer);
+            delete window[cb];
+            sc.remove();
+            reject(Error("Backend tidak dapat dijangkau"));
+          };
+          sc.src = url + (url.includes("?") ? "&" : "?") + "callback=" + cb;
+          document.body.append(sc);
+        });
+      }
+      async function sync() {
+        const u = endpoint();
+        if (u) {
+          try {
+            const d = await jsonp(u + "?action=state");
+            if (d?.ok) {
+              render(d.state);
+              applyCommand(d.state.command);
+              checkNewMessages();
+              return;
+            } else throw Error(d?.error || "Respons backend tidak valid");
+          } catch (e) {
+            setStatus("OFFLINE", "offline");
+            const local = localState();
+            render(local);
+            applyCommand(local.command);
+            checkNewMessages();
+            return;
+          }
+        }
+        const local = localState();
+        render(local);
+        applyCommand(local.command);
+        checkNewMessages();
+      }
+      function currentSessionId() {
+        let sid = sessionStorage.getItem(SESSION);
+        if (!sid) {
+          sid = "s_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2);
+          sessionStorage.setItem(SESSION, sid);
+        }
+        return sid;
+      }
+      async function heartbeat() {
+        const visitorName = sessionStorage.getItem("yfm_name");
+        const u = endpoint();
+        if (!visitorName || !u) return;
+        const params = {
+          action: "heartbeat",
+          name: visitorName.slice(0, 60),
+          sessionId: currentSessionId(),
+          ua: navigator.userAgent.slice(0, 180),
+        };
+        try {
+          const response = await jsonp(u + "?" + new URLSearchParams(params));
+          if (response?.ok) {
+            state.activeListeners = response.activeListeners || 0;
+            $("active-listeners").textContent =
+              state.activeListeners + " pendengar aktif";
+          }
+        } catch {
+          $("active-listeners").textContent = "— pendengar aktif";
+        }
+      }
+      async function logVisit(name) {
+        const sid = currentSessionId();
+        const u = endpoint(),
+          params = {
+            action: "visit",
+            name: name.slice(0, 60),
+            sessionId: sid,
+            ua: navigator.userAgent.slice(0, 180),
+          };
+        if (u)
+          await jsonp(u + "?" + new URLSearchParams(params)).catch(() => {});
+        await heartbeat();
+      }
+      $("visitor-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const name = $("name").value.trim();
+        if (!name || name.length > 60) return;
+        $("visitor-name").textContent = name;
+        $("modal").classList.add("hidden");
+        sessionStorage.setItem("yfm_name", name);
+        await logVisit(name);
+        checkNewMessages();
+      });
+      $("change").onclick = () => {
+        $("name").value = sessionStorage.getItem("yfm_name") || "";
+        $("modal").classList.remove("hidden");
+        setTimeout(() => $("name").focus(), 100);
+      };
+      function openMessageArchive() {
+        renderMessages();
+        $("messageModal").classList.remove("hidden");
+        $("closeMessages").focus();
+      }
+      function closeMessageArchive() {
+        $("messageModal").classList.add("hidden");
+      }
+      $("openMessages").onclick = openMessageArchive;
+      $("closeMessages").onclick = closeMessageArchive;
+      $("messageModal").addEventListener("click", (event) => {
+        if (event.target === $("messageModal")) closeMessageArchive();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeMessageArchive();
+      });
+      const saved = sessionStorage.getItem("yfm_name");
+      if (saved) {
+        $("visitor-name").textContent = saved;
+        $("modal").classList.add("hidden");
+        heartbeat();
+      } else setTimeout(() => $("name").focus(), 250);
+      setInterval(heartbeat, 30000);
+      function clock() {
+        const n = new Date();
+        $("clock").textContent =
+          n.toLocaleTimeString("id-ID", {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: false,
+          }) + " WIB";
+      }
+      clock();
+      setInterval(clock, 1000);
+      function retryPlaybackAfterInteraction() {
+        if (audio.paused && state.command?.action === "play") {
+          const t = (state.tracks || []).find(
+            (x) =>
+              String(x.track_id || x.id) === String(state.command.trackId),
+          );
+          if (t) tryPlay(t);
+        }
+      }
+      document.addEventListener("pointerdown", retryPlaybackAfterInteraction);
+      document.addEventListener("keydown", retryPlaybackAfterInteraction);
+      bindAudioEvents();
+      drawVisualizer();
+      sync();
+      setInterval(sync, 5000);
+    </script>
+  </body>
+</html>

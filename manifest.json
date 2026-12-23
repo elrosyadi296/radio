@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "YAPIKA FM 107.8 — Biasa Tapi Banyak Guna",
+  "short_name": "YAPIKA FM",
+  "description": "Radio pendidikan pesantren dari Kompleks Ponpes Al-Istiqomah, Tanjungsari, Petanahan.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#061614",
+  "theme_color": "#061614",
+  "icons": [
+    {
+      "src": "./favicon/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./favicon/favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
