@@ -477,8 +477,8 @@
             <div class="field">
               <label for="category">KATEGORI</label
               ><select id="category">
-              <option value="program">Program / Lagu / Kajian</option>
-              <option value="jingle">Jingle / Station ID</option>
+                <option value="program">Program / Lagu / Kajian</option>
+                <option value="jingle">Jingle / Station ID</option>
               </select>
             </div>
             <div class="field">
@@ -489,8 +489,8 @@
                 placeholder="https://cdn.example.com/audio.mp3"
               />
               <p class="mini">
-              Gunakan URL HTTPS langsung ke file audio yang dapat diakses
-              publik. File dari komputer admin tidak digunakan.
+                Gunakan URL HTTPS langsung ke file audio yang dapat diakses
+                publik. File dari komputer admin tidak digunakan.
               </p>
             </div>
             <div class="actions">
@@ -519,16 +519,12 @@
             <h2><span>✦</span> Salam & WhatsApp</h2>
             <p class="muted">
               Tulis pesan, buka WhatsApp untuk kirim manual, lalu publikasikan
-              pop-up arsip salam hanya setelah pesan dikirim. Tidak ada pengiriman DM
-              otomatis.
+              pop-up arsip salam hanya setelah pesan dikirim. Tidak ada
+              pengiriman DM otomatis.
             </p>
             <div class="field">
               <label for="senderName">NAMA PENGIRIM SALAM</label
-              ><input
-                id="senderName"
-                maxlength="80"
-                placeholder="YAPIKA FM"
-              />
+              ><input id="senderName" maxlength="80" placeholder="YAPIKA FM" />
             </div>
             <div class="field">
               <label for="waNumber"
@@ -638,7 +634,8 @@
         authToken = sessionStorage.getItem(TOKEN) || "",
         syncTimer = null,
         saveQueue = Promise.resolve(),
-        pendingSaves = 0;
+        pendingSaves = 0,
+        saveRevision = 0;
       function load() {
         try {
           const saved = JSON.parse(localStorage.getItem(KEY));
@@ -862,19 +859,23 @@
           empty.textContent = "Belum ada riwayat salam.";
           adminMessages.append(empty);
         } else {
-          messages.slice().reverse().slice(0, 5).forEach((message) => {
-            const row = document.createElement("div");
-            row.className = "item";
-            const content = document.createElement("div");
-            content.className = "meta";
-            const name = document.createElement("b");
-            name.textContent = message.senderName || "YAPIKA FM";
-            const text = document.createElement("small");
-            text.textContent = message.text || "";
-            content.append(name, text);
-            row.append(content);
-            adminMessages.append(row);
-          });
+          messages
+            .slice()
+            .reverse()
+            .slice(0, 5)
+            .forEach((message) => {
+              const row = document.createElement("div");
+              row.className = "item";
+              const content = document.createElement("div");
+              content.className = "meta";
+              const name = document.createElement("b");
+              name.textContent = message.senderName || "YAPIKA FM";
+              const text = document.createElement("small");
+              text.textContent = message.text || "";
+              content.append(name, text);
+              row.append(content);
+              adminMessages.append(row);
+            });
         }
         $("apiUrl").value = endpoint();
       }
@@ -889,6 +890,7 @@
         }
         const snapshot = JSON.parse(JSON.stringify(s));
         pendingSaves++;
+        saveRevision++;
         const request = saveQueue
           .catch(() => {})
           .then(() => post({ action: "saveState", state: snapshot }));
@@ -968,8 +970,7 @@
           return;
         }
         if (!/^https:\/\/[^ ]+\.[^ ]+/i.test(url)) {
-          $("trackStatus").textContent =
-            "Gunakan URL HTTPS publik yang valid.";
+          $("trackStatus").textContent = "Gunakan URL HTTPS publik yang valid.";
           return;
         }
         const id = $("editId").value,
@@ -1063,20 +1064,26 @@
         );
       };
       $("waNumber").onchange = () => {
-        s.settings.whatsappNumber = $("waNumber").value.replace(/\D/g, "").slice(0, 20);
+        s.settings.whatsappNumber = $("waNumber")
+          .value.replace(/\D/g, "")
+          .slice(0, 20);
         syncSave();
       };
       $("senderName").onchange = () => {
-        s.settings.senderName = $("senderName").value.trim().slice(0, 80) || "YAPIKA FM";
+        s.settings.senderName =
+          $("senderName").value.trim().slice(0, 80) || "YAPIKA FM";
         syncSave();
       };
       $("publishMessage").onclick = async () => {
         const msg = $("message").value.trim();
         if (!msg) return toast("Isi pesan terlebih dahulu.");
-        const senderName = $("senderName").value.trim().slice(0, 80) || "YAPIKA FM";
+        const senderName =
+          $("senderName").value.trim().slice(0, 80) || "YAPIKA FM";
         const messageId = uid("msg");
         const publishedAt = new Date().toISOString();
-        s.settings.whatsappNumber = $("waNumber").value.replace(/\D/g, "").slice(0, 20);
+        s.settings.whatsappNumber = $("waNumber")
+          .value.replace(/\D/g, "")
+          .slice(0, 20);
         s.settings.senderName = senderName;
         s.message = {
           message_id: messageId,
@@ -1098,7 +1105,12 @@
           : "Salam disimpan di browser ini saja; sambungkan backend untuk perangkat lain.";
       };
       $("resetMessages").onclick = async () => {
-        if (!confirm("Hapus seluruh riwayat salam-salam yang sudah dipublikasikan?")) return;
+        if (
+          !confirm(
+            "Hapus seluruh riwayat salam-salam yang sudah dipublikasikan?",
+          )
+        )
+          return;
         try {
           if (endpoint()) await post({ action: "resetMessages" });
           s.messages = [];
@@ -1106,7 +1118,8 @@
           save();
           $("messageStatus").textContent = "Riwayat salam berhasil direset.";
         } catch (error) {
-          $("messageStatus").textContent = "Gagal mereset riwayat: " + error.message;
+          $("messageStatus").textContent =
+            "Gagal mereset riwayat: " + error.message;
         }
       };
       $("saveApi").onclick = () => {
@@ -1134,14 +1147,15 @@
         if (!endpoint())
           return ($("apiStatus").textContent = "Endpoint belum diisi.");
         try {
+          const revision = saveRevision;
           const d = await jsonp(endpoint() + "?action=state");
           $("apiStatus").textContent = d?.ok
             ? "Koneksi berhasil: backend menjawab."
             : "Backend menjawab tetapi state tidak valid.";
-          if (d?.ok && !pendingSaves) {
-            applyBackend(d.state);
-            $("connection").textContent =
-              "Terhubung · Sinkronisasi backend aktif";
+          if (d?.ok && !pendingSaves && revision === saveRevision) {
+            $("connection").textContent = applyBackend(d.state)
+              ? "Terhubung · Sinkronisasi backend aktif"
+              : "Peringatan · Backend mengirim playlist kosong. Daftar di browser ini dipertahankan.";
           } else if (d?.ok) {
             $("apiStatus").textContent =
               "Koneksi berhasil; perubahan lokal sedang disimpan.";
@@ -1150,11 +1164,17 @@
           $("apiStatus").textContent = e.message;
         }
       };
+      // Mengembalikan false jika playlist lokal dipertahankan karena
+      // backend mengirim daftar kosong / tidak ada.
       function applyBackend(remote) {
-        if (!remote) return;
+        if (!remote) return true;
+        const localTracks = Array.isArray(s.tracks) ? s.tracks : [];
+        const remoteTracks = Array.isArray(remote.tracks) ? remote.tracks : [];
+        const keepLocal = localTracks.length > 0 && remoteTracks.length === 0;
         s = { ...s, ...remote };
-        if (Array.isArray(remote.tracks)) s.tracks = remote.tracks;
+        s.tracks = keepLocal ? localTracks : remoteTracks;
         save();
+        return !keepLocal;
       }
       async function refreshBackend() {
         if (!endpoint()) {
@@ -1163,14 +1183,19 @@
           return;
         }
         try {
+          const revision = saveRevision;
           const d = await jsonp(endpoint() + "?action=state");
           if (!d?.ok) throw Error(d?.error || "Respons backend tidak valid");
-          if (!pendingSaves) applyBackend(d.state);
-          $("connection").textContent =
-            "Terhubung · Sinkronisasi backend aktif";
+          // Abaikan respons yang sudah usang (ada penyimpanan sejak diminta).
+          if (pendingSaves || revision !== saveRevision) return;
+          $("connection").textContent = applyBackend(d.state)
+            ? "Terhubung · Sinkronisasi backend aktif"
+            : "Peringatan · Backend mengirim playlist kosong. Daftar di browser ini dipertahankan.";
         } catch (e) {
           $("connection").textContent =
-            "Tidak terhubung · " + e.message + ". Data belum dipastikan tersimpan bersama.";
+            "Tidak terhubung · " +
+            e.message +
+            ". Data belum dipastikan tersimpan bersama.";
         }
       }
       async function setupPolling() {
@@ -1212,7 +1237,9 @@
           const d = JSON.parse(await f.text());
           if (!Array.isArray(d.tracks)) throw Error();
           d.tracks = d.tracks
-            .filter((track) => /^https:\/\//i.test(track.audio_url || track.url || ""))
+            .filter((track) =>
+              /^https:\/\//i.test(track.audio_url || track.url || ""),
+            )
             .map((track) => ({
               ...track,
               track_id: track.track_id || track.id || uid("trk"),
