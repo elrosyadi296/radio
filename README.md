@@ -68,8 +68,10 @@ URL endpoint yang disimpan dari panel admin hanya berlaku di localStorage browse
 ## Audio lintas perangkat
 Playlist hanya menerima URL audio publik **HTTPS**; input file dari komputer admin sudah dihapus. Gunakan CDN, object storage, atau hosting publik, contohnya Cloudflare R2 + domain publik, Backblaze, Amazon S3, atau hosting audio berizin. Uji URL langsung di browser sebelum ditambahkan.
 
+Panel admin menyediakan **Tes & Cek URL** untuk memeriksa metadata audio dan durasi sebelum track disimpan; host perlu mengizinkan CORS untuk pemeriksaan/preview admin.
+
 Google Drive tidak direkomendasikan sebagai sumber streaming langsung.
-Timer audio menunjukkan progress dan waktu tersisa jika sumber menyediakan durasi metadata. Visualizer menganalisis frekuensi jika host mengizinkan CORS; jika tidak, audio tetap dimainkan normal dan visualizer memakai animasi sinkron playback.
+Timer audio menunjukkan progress dan waktu tersisa jika sumber menyediakan durasi metadata. Perintah siaran menyimpan `started_at` dan `current_position` agar pemutar pengunjung mengejar posisi aktual saat polling. Visualizer menganalisis frekuensi jika host mengizinkan CORS; jika tidak, audio tetap dimainkan normal dan visualizer memakai animasi sinkron playback.
 
 ## Autentikasi
 Autentikasi login divalidasi oleh Apps Script. Sesi admin menggunakan token acak 24 jam yang disimpan sebagai Script Property. Menyembunyikan halaman atau menyimpan PIN di HTML bukan pengaman produksi. Batasi PIN, jangan membagikannya, dan gunakan akun Google pemilik script yang aman.
@@ -88,7 +90,7 @@ Tombol **Buka WhatsApp** hanya membuka `wa.me` dengan pesan yang sudah diencode.
 
 ## Skenario uji
 1. Konfigurasikan URL Apps Script di `config.js`, kemudian pastikan halaman pengunjung membaca status/playlist.
-2. Tambahkan track URL HTTPS publik, edit, cari/filter, ubah urutan, lalu refresh kedua halaman.
+2. Tes URL HTTPS publik sampai metadata/durasinya terbaca, tambahkan track, edit, cari/filter, ubah urutan dengan drag-and-drop atau tombol, lalu refresh kedua halaman.
 3. Pilih track, tekan Putar; halaman pengunjung menerima perintah dalam interval polling.
 4. Pengunjung pertama membuka halaman, memasukkan nama, dan submit tercatat sekali per sesi.
 5. Admin menulis nama dan salam, membuka WhatsApp untuk mengirim manual, kemudian mempublikasikan; pop-up tampil sekali, dan riwayat tersedia melalui tombol **Salam-salam**.
