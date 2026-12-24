@@ -680,7 +680,9 @@
           <h2>Ruang Siaran</h2>
           <div style="text-align: right">
             <span class="clock" id="clock">00:00:00 WIB</span>
-            <span class="listener-count"><i></i><span id="active-listeners">0 pendengar aktif</span></span>
+            <span class="listener-count"
+              ><i></i><span id="active-listeners">0 pendengar aktif</span></span
+            >
           </div>
         </div>
         <div class="visual" id="visual">
@@ -820,12 +822,14 @@
       function publishedMessages() {
         if (Array.isArray(state.messages)) return state.messages;
         if (state.message?.text) {
-          return [{
-            id: "legacy-" + (state.message.version || state.message.text),
-            text: state.message.text,
-            senderName: state.message.createdBy || "YAPIKA FM",
-            publishedAt: "",
-          }];
+          return [
+            {
+              id: "legacy-" + (state.message.version || state.message.text),
+              text: state.message.text,
+              senderName: state.message.createdBy || "YAPIKA FM",
+              publishedAt: "",
+            },
+          ];
         }
         return [];
       }
@@ -841,33 +845,44 @@
           empty.textContent = "Belum ada salam yang dipublikasikan.";
           list.append(empty);
         } else {
-          messages.slice().reverse().forEach((message) => {
-            const card = document.createElement("article");
-            card.className = "message-card";
-            const sender = document.createElement("b");
-            sender.textContent = message.senderName || "YAPIKA FM";
-            const time = document.createElement("time");
-            const date = new Date(message.publishedAt);
-            time.textContent = Number.isNaN(date.getTime())
-              ? ""
-              : date.toLocaleString("id-ID", { dateStyle: "short", timeStyle: "short" });
-            const text = document.createElement("p");
-            text.textContent = message.text || "";
-            card.append(sender, time, text);
-            list.append(card);
-          });
+          messages
+            .slice()
+            .reverse()
+            .forEach((message) => {
+              const card = document.createElement("article");
+              card.className = "message-card";
+              const sender = document.createElement("b");
+              sender.textContent = message.senderName || "YAPIKA FM";
+              const time = document.createElement("time");
+              const date = new Date(message.publishedAt);
+              time.textContent = Number.isNaN(date.getTime())
+                ? ""
+                : date.toLocaleString("id-ID", {
+                    dateStyle: "short",
+                    timeStyle: "short",
+                  });
+              const text = document.createElement("p");
+              text.textContent = message.text || "";
+              card.append(sender, time, text);
+              list.append(card);
+            });
         }
         list.scrollTop = scrollTop;
-        const number = String(state.settings?.whatsappNumber || "").replace(/\D/g, "");
+        const number = String(state.settings?.whatsappNumber || "").replace(
+          /\D/g,
+          "",
+        );
         const contact = $("messageContact");
         if (number) {
           contact.href = "https://wa.me/" + number;
           contact.classList.remove("hidden");
-          $("messageContactText").textContent = "Kirim salam atau pertanyaan ke " + number;
+          $("messageContactText").textContent =
+            "Kirim salam atau pertanyaan ke " + number;
         } else {
           contact.removeAttribute("href");
           contact.classList.add("hidden");
-          $("messageContactText").textContent = "Nomor WhatsApp belum diatur oleh admin.";
+          $("messageContactText").textContent =
+            "Nomor WhatsApp belum diatur oleh admin.";
         }
       }
       function checkNewMessages() {
@@ -879,7 +894,9 @@
           seen = [];
         }
         const ids = publishedMessages().map((message, index) =>
-          String(message.id || message.message_id || message.publishedAt || index),
+          String(
+            message.id || message.message_id || message.publishedAt || index,
+          ),
         );
         const unseen = ids.filter((id) => !seen.includes(id));
         if (!unseen.length) return;
@@ -892,16 +909,25 @@
       function formatTime(seconds) {
         const total = Math.max(0, Math.floor(seconds || 0));
         const minutes = Math.floor(total / 60);
-        return String(minutes).padStart(2, "0") + ":" + String(total % 60).padStart(2, "0");
+        return (
+          String(minutes).padStart(2, "0") +
+          ":" +
+          String(total % 60).padStart(2, "0")
+        );
       }
       function updateAudioTimer() {
         if (Number.isFinite(audio.duration) && audio.duration > 0) {
           const remaining = Math.max(0, audio.duration - audio.currentTime);
           $("audio-timer").textContent =
-            formatTime(audio.currentTime) + " / " + formatTime(audio.duration) +
-            " · sisa " + formatTime(remaining);
+            formatTime(audio.currentTime) +
+            " / " +
+            formatTime(audio.duration) +
+            " · sisa " +
+            formatTime(remaining);
         } else {
-          $("audio-timer").textContent = audio.src ? "LIVE · durasi tidak tersedia" : "--:-- / --:--";
+          $("audio-timer").textContent = audio.src
+            ? "LIVE · durasi tidak tersedia"
+            : "--:-- / --:--";
         }
       }
       function bindAudioEvents() {
@@ -925,7 +951,8 @@
       async function urlAllowsAnalysis(url) {
         let timeout;
         try {
-          if (new URL(url, location.href).origin === location.origin) return true;
+          if (new URL(url, location.href).origin === location.origin)
+            return true;
           const controller = new AbortController();
           timeout = setTimeout(() => controller.abort(), 2500);
           const response = await fetch(url, {
@@ -954,7 +981,8 @@
         bindAudioEvents();
       }
       async function prepareAudio(url) {
-        const canAnalyze = Boolean(window.AudioContext) && await urlAllowsAnalysis(url);
+        const canAnalyze =
+          Boolean(window.AudioContext) && (await urlAllowsAnalysis(url));
         if (!canAnalyze && audioSource) replaceAudioElement();
         if (canAnalyze) {
           audio.crossOrigin = "anonymous";
@@ -980,7 +1008,10 @@
         const dpr = window.devicePixelRatio || 1;
         const width = Math.max(1, canvas.clientWidth);
         const height = Math.max(1, canvas.clientHeight);
-        if (canvas.width !== Math.floor(width * dpr) || canvas.height !== Math.floor(height * dpr)) {
+        if (
+          canvas.width !== Math.floor(width * dpr) ||
+          canvas.height !== Math.floor(height * dpr)
+        ) {
           canvas.width = Math.floor(width * dpr);
           canvas.height = Math.floor(height * dpr);
         }
@@ -989,14 +1020,18 @@
         const count = 40;
         const gap = 4;
         const barWidth = (width - gap * (count - 1)) / count;
-        const frequencyData = analyser ? new Uint8Array(analyser.frequencyBinCount) : null;
+        const frequencyData = analyser
+          ? new Uint8Array(analyser.frequencyBinCount)
+          : null;
         if (analyser) analyser.getByteFrequencyData(frequencyData);
         const isPlaying = state.command?.action === "play" && !audio.paused;
         const time = performance.now() / 1000;
         for (let i = 0; i < count; i++) {
           const magnitude = frequencyData
-            ? frequencyData[Math.floor(i * frequencyData.length / count)] / 255
-            : isPlaying && !matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? frequencyData[Math.floor((i * frequencyData.length) / count)] /
+              255
+            : isPlaying &&
+                !matchMedia("(prefers-reduced-motion: reduce)").matches
               ? 0.18 + Math.abs(Math.sin(time * 3.2 + i * 0.41)) * 0.62
               : 0.12;
           const barHeight = Math.max(4, magnitude * (height - 12));
@@ -1038,7 +1073,9 @@
               cleanup();
               reject(Error("Metadata audio tidak dapat dimuat."));
             };
-            audio.addEventListener("loadedmetadata", onMetadata, { once: true });
+            audio.addEventListener("loadedmetadata", onMetadata, {
+              once: true,
+            });
             audio.addEventListener("error", onError, { once: true });
             timeout = setTimeout(() => {
               cleanup();
@@ -1046,11 +1083,11 @@
             }, 12000);
           });
         }
-        if (Number.isFinite(audio.duration) && audio.duration > 0)
-          audio.currentTime = Math.min(
-            Math.max(0, Number(position) || 0),
-            Math.max(0, audio.duration - 0.25),
-          );
+        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+          const target = Math.max(0, Number(position) || 0);
+          // Jika menurut jadwal track sudah lewat, putar dari awal.
+          audio.currentTime = target >= audio.duration - 0.5 ? 0 : target;
+        }
       }
       async function tryPlay(track, position = 0) {
         if (playbackPending) return;
@@ -1095,6 +1132,8 @@
       }
       function synchronizePlaybackPosition(command) {
         if (command?.action !== "play" || audio.paused) return;
+        // Tanpa waktu mulai, posisi siaran tidak diketahui: jangan digeser.
+        if (!Number.isFinite(Date.parse(command.started_at || ""))) return;
         const track = (state.tracks || []).find(
           (item) =>
             String(item.track_id || item.id) === String(command.trackId || ""),
@@ -1103,14 +1142,13 @@
         const url = track.audio_url || track.url || track.audioUrl || "";
         if (audio.src !== url || audio.readyState < 1) return;
         const target = playbackPosition(command);
-        if (Math.abs(audio.currentTime - target) > 3) {
-          audio.currentTime = Math.min(
-            target,
-            Number.isFinite(audio.duration)
-              ? Math.max(0, audio.duration - 0.25)
-              : target,
-          );
-        }
+        // Sinkronisasi hanya boleh maju, tidak pernah memutar ulang.
+        if (target - audio.currentTime <= 3) return;
+        if (Number.isFinite(audio.duration) && target >= audio.duration - 0.5)
+          return;
+        const range = audio.seekable;
+        if (!range.length || range.end(range.length - 1) < target) return;
+        audio.currentTime = target;
       }
       function advanceAfterEnded() {
         const command = activeCommand || state.command,
@@ -1123,8 +1161,7 @@
         );
         const current = tracks[currentIndex];
         const resumeAfterJingle =
-          current?.category === "jingle" &&
-          nextTrackIndexAfterJingle !== null;
+          current?.category === "jingle" && nextTrackIndexAfterJingle !== null;
         const interval = Math.max(
           1,
           Math.floor(Number(state.settings?.jingleInterval) || 1),
@@ -1150,7 +1187,8 @@
           programBlocksSinceJingle >= interval &&
           jingles.length
         ) {
-          const seed = String(current?.track_id || current?.id || "") +
+          const seed =
+            String(current?.track_id || current?.id || "") +
             ":" +
             programBlocksSinceJingle;
           const hash = [...seed].reduce(
@@ -1286,7 +1324,11 @@
       function currentSessionId() {
         let sid = sessionStorage.getItem(SESSION);
         if (!sid) {
-          sid = "s_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2);
+          sid =
+            "s_" +
+            Date.now().toString(36) +
+            "_" +
+            Math.random().toString(36).slice(2);
           sessionStorage.setItem(SESSION, sid);
         }
         return sid;
@@ -1385,20 +1427,14 @@
           command?.action === "play"
         ) {
           const t = (state.tracks || []).find(
-            (x) =>
-              String(x.track_id || x.id) === String(command.trackId),
+            (x) => String(x.track_id || x.id) === String(command.trackId),
           );
           if (!t) return;
-          const duration = Number(t.duration) || audio.duration;
-          const position = playbackPosition(command);
-          if (
-            audio.ended ||
-            (Number.isFinite(duration) && duration > 0 && position >= duration - 0.5)
-          ) {
+          if (audio.ended) {
             playbackEnded = true;
             return;
           }
-          tryPlay(t, position);
+          tryPlay(t, playbackPosition(command));
         }
       }
       document.addEventListener("pointerdown", retryPlaybackAfterInteraction);
