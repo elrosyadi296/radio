@@ -69,9 +69,11 @@ URL endpoint yang disimpan dari panel admin hanya berlaku di localStorage browse
 Playlist hanya menerima URL audio publik **HTTPS**; input file dari komputer admin sudah dihapus. Gunakan CDN, object storage, atau hosting publik, contohnya Cloudflare R2 + domain publik, Backblaze, Amazon S3, atau hosting audio berizin. Uji URL langsung di browser sebelum ditambahkan.
 
 Panel admin menyediakan **Tes & Cek URL** untuk memeriksa metadata audio dan durasi sebelum track disimpan; host perlu mengizinkan CORS untuk pemeriksaan/preview admin.
+Untuk menambahkan beberapa track sekaligus, unduh template CSV dari panel admin, isi satu URL HTTPS langsung per baris, lalu impor file CSV/TXT. Nama track dan durasi dibuat otomatis dari URL/audio.
 
 Google Drive tidak direkomendasikan sebagai sumber streaming langsung.
 Timer audio menunjukkan progress dan waktu tersisa jika sumber menyediakan durasi metadata. Perintah siaran menyimpan `started_at` dan `current_position` agar pemutar pengunjung mengejar posisi aktual saat polling. Visualizer menganalisis frekuensi jika host mengizinkan CORS; jika tidak, audio tetap dimainkan normal dan visualizer memakai animasi sinkron playback.
+Pemutar tidak mengulang track terakhir secara otomatis dan tidak mencoba ulang track yang sudah selesai atau gagal dimuat.
 
 ## Autentikasi
 Autentikasi login divalidasi oleh Apps Script. Sesi admin menggunakan token acak 24 jam yang disimpan sebagai Script Property. Menyembunyikan halaman atau menyimpan PIN di HTML bukan pengaman produksi. Batasi PIN, jangan membagikannya, dan gunakan akun Google pemilik script yang aman.

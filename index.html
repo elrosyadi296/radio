@@ -766,6 +766,10 @@
         lastCommand = 0,
         activeCommand = null,
         programBlocksSinceJingle = 0,
+        nextTrackIndexAfterJingle = null,
+        playbackEnded = false,
+        playbackFailed = false,
+        playbackPending = false,
         audioContext = null,
         audioSource = null,
         analyser = null,
@@ -905,12 +909,14 @@
         audio.addEventListener("durationchange", updateAudioTimer);
         audio.addEventListener("timeupdate", updateAudioTimer);
         audio.addEventListener("ended", () => {
+          playbackEnded = true;
           setStatus("STANDBY");
           $("visual").classList.remove("playing");
           updateAudioTimer();
           advanceAfterEnded();
         });
         audio.addEventListener("error", () => {
+          playbackFailed = true;
           setStatus("TRACK ERROR", "offline");
           $("track-state").textContent = "GAGAL MEMUAT AUDIO";
           $("track-name").textContent = "Periksa URL/akses sumber";
@@ -1047,8 +1053,11 @@
           );
       }
       async function tryPlay(track, position = 0) {
+        if (playbackPending) return;
+        playbackPending = true;
         const url = track?.audio_url || track?.url || track?.audioUrl || "";
         if (!url || !/^https:\/\//i.test(url)) {
+          playbackPending = false;
           setStatus("STANDBY");
           $("track-state").textContent = "SUMBER AUDIO TIDAK VALID";
           $("track-name").textContent = "Track membutuhkan URL HTTPS publik";
@@ -1070,6 +1079,7 @@
           $("visual").classList.add("playing");
         } catch (error) {
           if (error?.name !== "NotAllowedError") {
+            playbackFailed = true;
             setStatus("TRACK ERROR", "offline");
             $("track-state").textContent = "GAGAL MEMUTAR AUDIO";
             $("track-name").textContent =
@@ -1079,6 +1089,8 @@
           $("track-state").textContent = "MENUNGGU IZIN AUDIO";
           $("track-name").textContent =
             "Sentuh halaman sekali untuk mengaktifkan audio";
+        } finally {
+          playbackPending = false;
         }
       }
       function synchronizePlaybackPosition(command) {
@@ -1110,14 +1122,30 @@
             String(command?.trackId || ""),
         );
         const current = tracks[currentIndex];
-        if (current?.category !== "jingle") programBlocksSinceJingle++;
+        const resumeAfterJingle =
+          current?.category === "jingle" &&
+          nextTrackIndexAfterJingle !== null;
         const interval = Math.max(
           1,
           Math.floor(Number(state.settings?.jingleInterval) || 1),
         );
         const jingles = tracks.filter((track) => track.category === "jingle");
         let next;
+        if (resumeAfterJingle) {
+          const nextIndex = nextTrackIndexAfterJingle;
+          nextTrackIndexAfterJingle = null;
+          if (nextIndex < 0 || nextIndex >= tracks.length) {
+            setStatus("STANDBY");
+            $("track-state").textContent = "DAFTAR SIARAN SELESAI";
+            $("visual").classList.remove("playing");
+            return;
+          }
+          next = tracks[nextIndex];
+        } else if (current?.category !== "jingle") {
+          programBlocksSinceJingle++;
+        }
         if (
+          !resumeAfterJingle &&
           state.settings?.insertJingle !== false &&
           programBlocksSinceJingle >= interval &&
           jingles.length
@@ -1130,14 +1158,27 @@
             7,
           );
           next = jingles[hash % jingles.length];
+          nextTrackIndexAfterJingle = currentIndex + 1;
+          while (
+            nextTrackIndexAfterJingle < tracks.length &&
+            tracks[nextTrackIndexAfterJingle].category === "jingle"
+          )
+            nextTrackIndexAfterJingle++;
           programBlocksSinceJingle = 0;
-        } else {
-          const nextIndex =
-            currentIndex < 0 ? 0 : (currentIndex + 1) % tracks.length;
+        } else if (!resumeAfterJingle) {
+          const nextIndex = currentIndex + 1;
+          if (currentIndex < 0 || nextIndex >= tracks.length) {
+            setStatus("STANDBY");
+            $("track-state").textContent = "DAFTAR SIARAN SELESAI";
+            $("visual").classList.remove("playing");
+            return;
+          }
           next = tracks[nextIndex];
           if (next.category === "jingle") programBlocksSinceJingle = 0;
         }
         if (!next) return;
+        playbackEnded = false;
+        playbackFailed = false;
         activeCommand = {
           action: "play",
           trackId: next.track_id || next.id,
@@ -1158,6 +1199,9 @@
         lastCommand = version;
         activeCommand = c;
         programBlocksSinceJingle = 0;
+        nextTrackIndexAfterJingle = null;
+        playbackEnded = false;
+        playbackFailed = false;
         if (c.action === "play") {
           const t = (state.tracks || []).find(
             (x) => String(x.track_id || x.id) === String(c.trackId),
@@ -1333,12 +1377,28 @@
       setInterval(clock, 1000);
       function retryPlaybackAfterInteraction() {
         const command = activeCommand || state.command;
-        if (audio.paused && command?.action === "play") {
+        if (
+          !playbackEnded &&
+          !playbackFailed &&
+          !playbackPending &&
+          audio.paused &&
+          command?.action === "play"
+        ) {
           const t = (state.tracks || []).find(
             (x) =>
               String(x.track_id || x.id) === String(command.trackId),
           );
-          if (t) tryPlay(t, playbackPosition(command));
+          if (!t) return;
+          const duration = Number(t.duration) || audio.duration;
+          const position = playbackPosition(command);
+          if (
+            audio.ended ||
+            (Number.isFinite(duration) && duration > 0 && position >= duration - 0.5)
+          ) {
+            playbackEnded = true;
+            return;
+          }
+          tryPlay(t, position);
         }
       }
       document.addEventListener("pointerdown", retryPlaybackAfterInteraction);

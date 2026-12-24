@@ -604,6 +604,24 @@
             </div>
             <audio id="urlPreview" class="audio-preview hidden" controls></audio>
             <div class="status" id="trackStatus"></div>
+            <hr class="divider" />
+            <div class="actions">
+              <button class="btn" id="downloadUrlTemplate">
+                Unduh template URL
+              </button>
+              <label class="btn" for="playlistUrlFile">Impor URL playlist</label>
+              <input
+                class="hidden"
+                id="playlistUrlFile"
+                type="file"
+                accept=".csv,.txt,text/csv,text/plain"
+              />
+            </div>
+            <p class="mini">
+              Unggah CSV atau TXT dengan satu URL HTTPS langsung per baris.
+              Template CSV berisi satu kolom <code>url</code>.
+            </p>
+            <div class="status" id="urlImportStatus" aria-live="polite"></div>
           </section>
           <section class="card">
             <h2><span>☷</span> Daftar playlist</h2>
@@ -1224,6 +1242,47 @@
           return "";
         }
       }
+      function readAudioDuration(audio, url) {
+        audio.crossOrigin = "anonymous";
+        audio.preload = "metadata";
+        return new Promise((resolve, reject) => {
+          let timeout;
+          const cleanup = () => {
+            clearTimeout(timeout);
+            audio.removeEventListener("loadedmetadata", onMetadata);
+            audio.removeEventListener("error", onError);
+          };
+          const onMetadata = () => {
+            cleanup();
+            if (!Number.isFinite(audio.duration) || audio.duration <= 0)
+              reject(Error("Durasi tidak tersedia atau audio bersifat live."));
+            else resolve(audio.duration);
+          };
+          const onError = () => {
+            cleanup();
+            reject(Error("Sumber gagal dibaca oleh browser."));
+          };
+          audio.addEventListener("loadedmetadata", onMetadata, { once: true });
+          audio.addEventListener("error", onError, { once: true });
+          timeout = setTimeout(() => {
+            cleanup();
+            reject(Error("Waktu pemeriksaan audio habis."));
+          }, 15000);
+          audio.src = url;
+          audio.load();
+        });
+      }
+      function audioUrlProblem(url, error) {
+        const isDrive = /(^|\.)drive\.google\.com$/i.test(
+          new URL(url).hostname,
+        );
+        return (
+          (isDrive
+            ? "Tautan Google Drive bukan direct stream. Gunakan URL unduhan/stream audio publik langsung. "
+            : "URL tidak dapat dibaca sebagai audio langsung (kemungkinan 404, CORS, atau halaman HTML). ") +
+          error.message
+        );
+      }
       $("url").addEventListener("input", () => {
         audioTestRevision++;
         validatedAudio = null;
@@ -1264,40 +1323,9 @@
         }
         button.disabled = true;
         $("trackStatus").textContent = "Memeriksa akses dan metadata audio...";
-        $("urlPreview").pause();
-        $("urlPreview").removeAttribute("src");
-        $("urlPreview").load();
-        $("urlPreview").classList.add("hidden");
         const audio = $("urlPreview");
-        audio.crossOrigin = "anonymous";
-        audio.preload = "metadata";
         try {
-          const duration = await new Promise((resolve, reject) => {
-            let timeout;
-            const cleanup = () => {
-              clearTimeout(timeout);
-              audio.removeEventListener("loadedmetadata", onMetadata);
-              audio.removeEventListener("error", onError);
-            };
-            const onMetadata = () => {
-              cleanup();
-              if (!Number.isFinite(audio.duration) || audio.duration <= 0)
-                reject(Error("Durasi tidak tersedia atau audio bersifat live."));
-              else resolve(audio.duration);
-            };
-            const onError = () => {
-              cleanup();
-              reject(Error("Sumber gagal dibaca oleh browser."));
-            };
-            audio.addEventListener("loadedmetadata", onMetadata, { once: true });
-            audio.addEventListener("error", onError, { once: true });
-            timeout = setTimeout(() => {
-              cleanup();
-              reject(Error("Waktu pemeriksaan audio habis."));
-            }, 15000);
-            audio.src = url;
-            audio.load();
-          });
+          const duration = await readAudioDuration(audio, url);
           if (revision !== audioTestRevision) return;
           validatedAudio = { url, duration };
           audio.controls = true;
@@ -1307,17 +1335,148 @@
           $("trackStatus").className = "status success";
         } catch (error) {
           if (revision !== audioTestRevision) return;
-          const isDrive = /(^|\.)drive\.google\.com$/i.test(
-            new URL(url).hostname,
-          );
-          $("trackStatus").textContent =
-            (isDrive
-              ? "Tautan Google Drive bukan direct stream. Gunakan URL unduhan/stream audio publik langsung. "
-              : "URL tidak dapat dibaca sebagai audio langsung (kemungkinan 404, CORS, atau halaman HTML). ") +
-            error.message;
+          $("trackStatus").textContent = audioUrlProblem(url, error);
           $("trackStatus").className = "status";
         } finally {
           if (revision === audioTestRevision) button.disabled = false;
+        }
+      };
+      $("downloadUrlTemplate").onclick = () => {
+        const blob = new Blob(["url\r\n"], { type: "text/csv;charset=utf-8" }),
+          url = URL.createObjectURL(blob),
+          link = document.createElement("a");
+        link.href = url;
+        link.download = "template-playlist-url.csv";
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      };
+      function urlRowsFromFile(content) {
+        const lines = content.replace(/^\uFEFF/, "").split(/\r?\n/);
+        const firstValue = (lines[0] || "")
+          .trim()
+          .replace(/^"|"$/g, "")
+          .toLowerCase();
+        if (firstValue === "url") lines.shift();
+        return lines
+          .map((line, index) => ({
+            line: index + (firstValue === "url" ? 2 : 1),
+            url: line.trim().replace(/^"(.*)"$/, "$1").replace(/""/g, '"'),
+          }))
+          .filter((row) => row.url);
+      }
+      $("playlistUrlFile").onchange = async (event) => {
+        const file = event.target.files[0];
+        if (!file) return;
+        const picker = $("playlistUrlFile"),
+          templateButton = $("downloadUrlTemplate"),
+          addButton = $("addTrack"),
+          testButton = $("testAudio"),
+          importCategory = $("category").value,
+          errors = [],
+          added = [],
+          knownUrls = new Set(
+            (s.tracks || []).map((track) => {
+              try {
+                return new URL(track.audio_url || "").href;
+              } catch {
+                return track.audio_url || "";
+              }
+            }),
+          );
+        picker.disabled = true;
+        templateButton.disabled = true;
+        addButton.disabled = true;
+        testButton.disabled = true;
+        try {
+          const rows = urlRowsFromFile(await file.text());
+          if (!rows.length) throw Error("File tidak berisi URL untuk diimpor.");
+          let duplicates = 0;
+          for (let index = 0; index < rows.length; index++) {
+            const row = rows[index];
+            $("urlImportStatus").textContent =
+              "Memeriksa URL " + (index + 1) + " dari " + rows.length + "...";
+            let parsed;
+            try {
+              parsed = new URL(row.url);
+              if (parsed.protocol !== "https:")
+                throw Error("URL harus menggunakan HTTPS.");
+            } catch (error) {
+              errors.push("Baris " + row.line + ": " + error.message);
+              continue;
+            }
+            if (knownUrls.has(parsed.href)) {
+              duplicates++;
+              continue;
+            }
+            const title = titleFromUrl(parsed.href);
+            if (!title) {
+              errors.push(
+                "Baris " + row.line + ": nama track tidak dapat diambil dari URL.",
+              );
+              continue;
+            }
+            const probe = new Audio();
+            try {
+              const duration = await readAudioDuration(probe, parsed.href);
+              added.push({
+                track_id: uid("trk"),
+                title,
+                category: importCategory,
+                source_type: "url",
+                audio_url: parsed.href,
+                duration: Math.round(duration),
+                sort_order: (s.tracks || []).length + added.length,
+                is_active: true,
+              });
+              knownUrls.add(parsed.href);
+            } catch (error) {
+              errors.push(
+                "Baris " +
+                  row.line +
+                  ": " +
+                  audioUrlProblem(parsed.href, error),
+              );
+            } finally {
+              probe.pause();
+              probe.removeAttribute("src");
+              probe.load();
+            }
+          }
+          let synced = true;
+          if (added.length) {
+            s.tracks.push(...added);
+            s.tracks.forEach((track, index) => {
+              track.sort_order = index;
+            });
+            save();
+            synced = await syncSave();
+          }
+          const summary = [
+            added.length + " track berhasil ditambahkan.",
+            duplicates + " URL duplikat dilewati.",
+          ];
+          if (endpoint() && added.length && !synced)
+            summary.push("Sinkronisasi backend gagal; data lokal tetap tersimpan.");
+          if (errors.length)
+            summary.push(
+              errors.length +
+                " baris gagal:\n" +
+                errors.slice(0, 5).join("\n"),
+            );
+          $("urlImportStatus").textContent = summary.join(" ");
+          $("urlImportStatus").className =
+            errors.length || (endpoint() && added.length && !synced)
+              ? "status"
+              : "status success";
+        } catch (error) {
+          $("urlImportStatus").textContent = error.message;
+          $("urlImportStatus").className = "status";
+        } finally {
+          picker.disabled = false;
+          templateButton.disabled = false;
+          addButton.disabled = false;
+          testButton.disabled = false;
+          picker.value = "";
         }
       };
       $("addTrack").onclick = async () => {
@@ -1401,7 +1560,9 @@
             String(track.track_id || track.id) ===
             String(s.command?.trackId || ""),
         );
-        const next = s.tracks[(currentIndex + 1 + s.tracks.length) % s.tracks.length];
+        if (currentIndex >= 0 && currentIndex + 1 >= s.tracks.length)
+          return toast("Track ini sudah berada di urutan terakhir.");
+        const next = s.tracks[currentIndex + 1];
         $("playSelect").value = next.track_id || next.id;
         startPlayback(next);
       };
