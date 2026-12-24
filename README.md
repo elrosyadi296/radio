@@ -102,3 +102,10 @@ Tombol **Buka WhatsApp** hanya membuka `wa.me` dengan pesan yang sudah diencode.
 
 ## Batasan browser
 Browser dapat memblokir pemutaran audio sebelum pengguna berinteraksi. Halaman pengunjung menyediakan fallback “sentuh halaman sekali” dan tidak menampilkan kontrol playback permanen. Ini bukan kegagalan backend.
+
+## Pembaruan: siaran sinkron dan putar ulang
+- Halaman pengunjung tidak menampilkan playlist. Pendengar masuk di lagu dan posisi yang sedang mengudara (`radio.js`), di perangkat mana pun.
+- Panel admin > Kontrol siaran > **Ulangi playlist terus-menerus** (aktif secara bawaan). Perlu **Lanjut otomatis** aktif.
+- Jadwal dihitung dari durasi track. Track tanpa durasi dianggap 180 detik, jadi simpan ulang track tersebut lewat panel admin.
+- Visualizer kini berupa animasi, tidak lagi menganalisis frekuensi audio.
+- Wajib: tempel ulang `Code.gs`, deploy versi baru, lalu unggah semua file termasuk `radio.js`.

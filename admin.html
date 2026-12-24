@@ -438,6 +438,12 @@
           flex-direction: column;
         }
       }
+      :root{--bg:#0b3b2e;--panel:#072a21;--line:#1f5a47;--mint:#ffc933;--white:#f3f7f2;--muted:#a9c6b8;--gold:#ffc933}
+      body{background:var(--bg);padding:clamp(12px,3vw,26px)}
+      .card{background:var(--panel);border-radius:20px;box-shadow:none}
+      .btn{border-radius:99px;min-height:40px}input,select,textarea{border-radius:12px!important;min-height:40px}
+      input[type=checkbox]{min-height:0;accent-color:var(--gold)}
+      :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     </style>
   </head>
   <body>
@@ -534,6 +540,7 @@
               <label for="volume">VOLUME SIARAN <b id="volLabel">85%</b></label
               ><input id="volume" type="range" min="0" max="100" value="85" />
             </div>
+            <label class="muted" style="display:block;margin-bottom:8px"><input type="checkbox" id="loopPlaylist" checked /> Ulangi playlist terus-menerus (radio tidak berhenti)</label>
             <label class="muted"
               ><input type="checkbox" id="autoNext" checked /> Lanjut otomatis
               ke track berikutnya</label
@@ -752,6 +759,7 @@
     </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script src="config.js"></script>
+    <script src="radio.js"></script>
     <script>
       const KEY = "yapika_fm_state_v3",
         API = "yapika_fm_api_url",
@@ -792,6 +800,7 @@
           settings: {
             volume: 85,
             autoNext: true,
+            loopPlaylist: true,
             insertJingle: true,
             jingleInterval: 1,
             stationName: "YAPIKA FM",
@@ -809,6 +818,21 @@
         };
       }
       const $ = (id) => document.getElementById(id);
+      let clockOffset = 0, timeline = null;
+      const serverNow = () => Date.now() + clockOffset;
+      const remember = () => (timeline = JSON.parse(JSON.stringify(s)));
+      const orderKey = (x) => JSON.stringify([(x.tracks || []).map((t) => [YapikaRadio.id(t), t.duration, t.category]), x.settings?.loopPlaylist, x.settings?.autoNext, x.settings?.insertJingle, x.settings?.jingleInterval]);
+      // Saat playlist/pengaturan berubah ketika mengudara, pertahankan lagu dan posisinya.
+      function reanchor() {
+        if (!timeline || s.command?.action !== "play" || s.command.version !== timeline.command?.version || orderKey(s) === orderKey(timeline)) return;
+        const r = YapikaRadio.now(timeline, serverNow());
+        if (!r) return;
+        const same = s.tracks.find((t) => YapikaRadio.id(t) === YapikaRadio.id(r.track));
+        const old = timeline.tracks.findIndex((t) => YapikaRadio.id(t) === YapikaRadio.id(r.track));
+        const track = same || s.tracks[old % s.tracks.length];
+        if (!track) return;
+        s.command = { ...s.command, trackId: YapikaRadio.id(track), current_position: same ? r.position : 0, started_at: new Date(serverNow()).toISOString(), version: Date.now() };
+      }
       function save() {
         localStorage.setItem(KEY, JSON.stringify(s));
         render();
@@ -931,6 +955,7 @@
               : "STANDBY";
         $("volume").value = s.settings?.volume ?? 85;
         $("volLabel").textContent = $("volume").value + "%";
+        $("loopPlaylist").checked = s.settings?.loopPlaylist !== false;
         $("autoNext").checked = s.settings?.autoNext !== false;
         $("insertJingle").checked = s.settings?.insertJingle !== false;
         if (document.activeElement !== $("jingleInterval"))
@@ -974,7 +999,7 @@
               id = String(t.track_id || t.id || ""),
               onAir =
                 s.command?.action === "play" &&
-                String(s.command?.trackId || "") === id,
+                YapikaRadio.id(activeTrack()) === id,
               el = document.createElement("div");
             el.className = "item" + (onAir ? " on-air" : "");
             el.draggable = true;
@@ -1058,19 +1083,12 @@
         }
         $("apiUrl").value = endpoint();
       }
-      function currentPosition(command = s.command) {
-        let position = Math.max(0, Number(command?.current_position) || 0);
-        const startedAt = Date.parse(command?.started_at || "");
-        if (command?.action === "play" && Number.isFinite(startedAt))
-          position += Math.max(0, (Date.now() - startedAt) / 1000);
-        return position;
+      const onAirNow = () => YapikaRadio.now(s, serverNow());
+      function currentPosition() {
+        return onAirNow()?.position || 0;
       }
       function activeTrack() {
-        return (s.tracks || []).find(
-          (track) =>
-            String(track.track_id || track.id) ===
-            String(s.command?.trackId || ""),
-        );
+        return onAirNow()?.track;
       }
       function refreshPlaybackCard() {
         const track = activeTrack(),
@@ -1111,6 +1129,8 @@
       }
       setInterval(refreshPlaybackCard, 1000);
       async function syncSave() {
+        reanchor();
+        remember();
         localStorage.setItem(KEY, JSON.stringify(s));
         render();
         if (!endpoint()) {
@@ -1534,7 +1554,7 @@
           trackId: track.track_id || track.id,
           volume: +$("volume").value,
           current_position: Math.max(0, Number(position) || 0),
-          started_at: new Date().toISOString(),
+          started_at: new Date(serverNow()).toISOString(),
           version: Date.now(),
         };
         syncSave();
@@ -1555,22 +1575,16 @@
       };
       $("skip").onclick = () => {
         if (!s.tracks.length) return toast("Playlist kosong");
-        const currentIndex = s.tracks.findIndex(
-          (track) =>
-            String(track.track_id || track.id) ===
-            String(s.command?.trackId || ""),
-        );
-        if (currentIndex >= 0 && currentIndex + 1 >= s.tracks.length)
-          return toast("Track ini sudah berada di urutan terakhir.");
-        const next = s.tracks[currentIndex + 1];
-        $("playSelect").value = next.track_id || next.id;
+        const next = onAirNow()?.next || s.tracks[0];
+        $("playSelect").value = YapikaRadio.id(next);
         startPlayback(next);
       };
       $("pause").onclick = () => {
         const position = currentPosition();
+        const trackId = YapikaRadio.id(activeTrack()) || null;
         s.command = {
           action: "pause",
-          trackId: s.command?.trackId || null,
+          trackId,
           volume: +$("volume").value,
           current_position: position,
           started_at: null,
@@ -1598,15 +1612,20 @@
       };
       $("playbackProgress").onchange = () => {
         if (!activeTrack()) return;
+        s.command.trackId = YapikaRadio.id(activeTrack());
         s.command.current_position = Number($("playbackProgress").value);
         s.command.started_at =
-          s.command.action === "play" ? new Date().toISOString() : null;
+          s.command.action === "play" ? new Date(serverNow()).toISOString() : null;
         s.command.version = Date.now();
         syncSave();
       };
       $("volume").oninput = () => {
         $("volLabel").textContent = $("volume").value + "%";
         s.settings.volume = +$("volume").value;
+        syncSave();
+      };
+      $("loopPlaylist").onchange = () => {
+        s.settings.loopPlaylist = $("loopPlaylist").checked;
         syncSave();
       };
       $("autoNext").onchange = () => {
@@ -1745,8 +1764,10 @@
         const localTracks = Array.isArray(s.tracks) ? s.tracks : [];
         const remoteTracks = Array.isArray(remote.tracks) ? remote.tracks : [];
         const keepLocal = localTracks.length > 0 && remoteTracks.length === 0;
+        if (remote.serverTime) clockOffset = remote.serverTime - Date.now();
         s = { ...s, ...remote };
         s.tracks = keepLocal ? localTracks : remoteTracks;
+        remember();
         save();
         return !keepLocal;
       }
