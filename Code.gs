@@ -414,6 +414,10 @@ function saveStateLocked_(state) {
     now,
     "admin",
   ]);
+  ["city", "programs", "adzanOn", "adzanUrl", "adzanSubuhUrl", "adzanDuration", "liveId"].forEach(function (key) {
+    var value = settings[key] === undefined ? "" : String(settings[key]).slice(0, 40000);
+    settingRows.push([key, value, now, "admin"]);
+  });
   replaceRows_(ensureSheet_("Settings"), settingRows);
 
   var command = state.command || {};

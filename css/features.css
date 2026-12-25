@@ -1,0 +1,13 @@
+img,audio,select,input,textarea{max-width:100%}
+.extra{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-bottom:16px}
+.extra>*,.layout>*{min-width:0}
+.extra ul,.extra ol,.jadwal ul{padding-left:18px;overflow-wrap:anywhere}
+.extra ol{max-height:260px;overflow:auto}
+.extra input:not([type=checkbox]),.extra select{width:100%;margin:4px 0 10px;padding:10px;font:inherit;border-radius:10px;border:1px solid #ffffff40;background:#0b3b2e;color:#f3f7f2}
+.jadwal h2,#jadwalPreview h2{font-size:18px;margin:12px 0 8px}
+.sholat{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:8px;text-align:center}
+.sholat span{background:#072a21;border-radius:12px;padding:8px}.sholat b{display:block;color:#ffc933;font-size:13px}
+@media(min-width:900px){
+  body.listener main{max-width:1080px;display:grid;grid-template-columns:1fr 1fr;align-content:start;column-gap:40px}
+  body.listener header,body.listener footer{grid-column:1/-1}
+}

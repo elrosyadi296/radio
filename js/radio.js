@@ -44,5 +44,5 @@ window.YapikaRadio = (() => {
     }
     return null;
   }
-  return { id, now };
+  return { id, now, sequence };
 })();

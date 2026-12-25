@@ -1,0 +1,31 @@
+
+      :root{--bg:#0b3b2e;--deep:#072a21;--ink:#f3f7f2;--soft:#a9c6b8;--sun:#ffc933}
+      *{box-sizing:border-box}.hidden{display:none!important}
+      body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",sans-serif}
+      h1,h2,h3,.freq{font-family:"Bricolage Grotesque",sans-serif;margin:0}
+      main{max-width:640px;margin:auto;min-height:100vh;padding:24px 22px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:28px}
+      header,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+      header h1{font-size:22px}header small{color:var(--soft);display:block}
+      .status{border:1px solid #ffffff33;border-radius:99px;padding:4px 14px;font-size:13px;font-weight:700}
+      .status.live{background:var(--sun);color:var(--deep);border-color:var(--sun)}.status.offline{color:#ff9d8f}
+      .freq{font-size:clamp(96px,30vw,190px);font-weight:800;line-height:.9;letter-spacing:-.04em;text-align:center}
+      .dial{position:relative;height:44px;background:repeating-linear-gradient(90deg,var(--soft) 0 2px,transparent 2px 5%) bottom/100% 18px no-repeat}
+      .dial:after{content:"";position:absolute;left:61%;top:0;bottom:0;width:4px;background:var(--sun);border-radius:4px}
+      .now{background:var(--deep);border-radius:24px;padding:22px}.now small{color:var(--soft)}
+      .now h3{font-size:26px;line-height:1.2;margin:4px 0 16px;overflow-wrap:anywhere}
+      .bars{display:flex;align-items:center;gap:4px;height:48px}
+      .bars i{flex:1;height:6px;background:var(--sun);border-radius:3px}
+      .playing .bars i{animation:b .9s ease-in-out infinite alternate}
+      .bars i:nth-child(3n){animation-delay:-.5s!important}.bars i:nth-child(4n){animation-delay:-.25s!important;animation-duration:.6s!important}
+      @keyframes b{to{height:46px}}@media(prefers-reduced-motion:reduce){.bars i{animation:none!important;height:18px}}
+      progress{width:100%;height:6px;margin-top:14px;accent-color:var(--sun)}
+      button,.btn{font:700 15px "DM Sans",sans-serif;border:1px solid #ffffff40;background:none;color:var(--ink);border-radius:99px;padding:11px 18px;cursor:pointer;text-decoration:none}
+      .primary,#tap{background:var(--sun);border-color:var(--sun);color:var(--deep)}
+      #tap{width:100%;margin-top:16px}:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+      footer{margin-top:auto;color:var(--soft);font-size:13px}footer a{color:var(--ink)}
+      .modal,.message-modal{position:fixed;inset:0;background:#031510e6;display:grid;place-items:center;padding:18px;z-index:5}
+      .welcome,.message-panel{background:var(--ink);color:var(--deep);border-radius:24px;padding:24px;width:min(440px,100%);max-height:88vh;overflow:auto}
+      .welcome input{width:100%;font:inherit;padding:12px;margin:6px 0 14px;border:2px solid var(--bg);border-radius:12px}
+      .message-panel header button,.message-contact a{color:var(--deep);border:1px solid var(--bg);border-radius:99px;padding:8px 14px}
+      .message-card{border-top:1px solid #0b3b2e33;padding:12px 0}.message-card time{float:right;font-size:12px}.message-card p{margin:4px 0 0;overflow-wrap:anywhere}
+    
