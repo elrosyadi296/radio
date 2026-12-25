@@ -414,7 +414,7 @@ function saveStateLocked_(state) {
     now,
     "admin",
   ]);
-  ["city", "programs", "adzanOn", "adzanUrl", "adzanSubuhUrl", "adzanDuration", "liveId"].forEach(function (key) {
+  ["city", "programs", "adzanOn", "adzanUrl", "adzanSubuhUrl", "adzanDuration", "adzanSubuhDuration", "liveId"].forEach(function (key) {
     var value = settings[key] === undefined ? "" : String(settings[key]).slice(0, 40000);
     settingRows.push([key, value, now, "admin"]);
   });

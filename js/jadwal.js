@@ -28,21 +28,22 @@ window.YapikaJadwal = (() => {
     const set = state.settings || {}; load(set, now);
     const t = secs(now);
     if (set.adzanOn !== false && data) {
-      const length = Number(set.adzanDuration) || 240;
-      const a = data.times.find((x) => t >= toSec(x.time) && t < toSec(x.time) + length);
+      // Subuh memakai audio sendiri dan tidak pernah meminjam adzan biasa.
+      const len = (x) => Number(x.id === "Fajr" ? set.adzanSubuhDuration : set.adzanDuration) || 240;
+      const a = data.times.find((x) => t >= toSec(x.time) && t < toSec(x.time) + len(x));
       if (a) {
-        const url = (a.id === "Fajr" && set.adzanSubuhUrl) || set.adzanUrl;
+        const url = a.id === "Fajr" ? set.adzanSubuhUrl : set.adzanUrl;
         const title = "Adzan " + a.name;
-        return { special: true, silent: !url, position: t - toSec(a.time), track: { title, audio_url: url, duration: length } };
+        return { special: true, silent: !url, position: t - toSec(a.time), track: { title, audio_url: url, duration: len(a) } };
       }
     }
     for (const p of programs(set)) {
       const from = toSec(p.start), to = toSec(p.end);
       const on = from <= to ? t >= from && t < to : t >= from || t < to;
-      const track = on && (state.tracks || []).find((x) => YapikaRadio.id(x) === p.trackId);
+      const track = on && (p.url ? { title: p.name, audio_url: p.url, duration: p.duration } : (state.tracks || []).find((x) => YapikaRadio.id(x) === p.trackId));
       if (track) {
         const elapsed = (t - from + 86400) % 86400;
-        return { special: true, position: elapsed % (Number(track.duration) || 180), track: { ...track, title: p.name + " · " + track.title } };
+        return { special: true, position: elapsed % (Number(track.duration) || 180), track: { ...track, title: p.url ? p.name : p.name + " · " + track.title } };
       }
     }
     return null;

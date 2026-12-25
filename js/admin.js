@@ -137,6 +137,11 @@
         return d;
       }
       async function login() {
+        if (!endpoint()) {
+          $("loginStatus").textContent =
+            "Endpoint backend belum dikonfigurasi. Login admin mode lokal dinonaktifkan demi keamanan.";
+          return;
+        }
         const pin = $("pin").value.trim();
         if (!pin) {
           $("loginStatus").textContent = "PIN wajib diisi.";
@@ -144,16 +149,10 @@
         }
         $("loginBtn").disabled = true;
         try {
-          if (endpoint()) {
-            const d = await post({ action: "login", pin });
-            authToken = d.token;
-            sessionStorage.setItem(TOKEN, authToken);
-            $("loginStatus").textContent = "Autentikasi server berhasil.";
-          } else {
-            const localPin = localStorage.getItem("yapika_fm_admin_pin") || "";
-            if (localPin && pin !== localPin) throw Error("PIN tidak sesuai");
-            if (!localPin && pin !== "2961078") throw Error("PIN tidak sesuai");
-          }
+          const d = await post({ action: "login", pin });
+          authToken = d.token;
+          sessionStorage.setItem(TOKEN, authToken);
+          $("loginStatus").textContent = "Autentikasi server berhasil.";
           await openApp();
         } catch (e) {
           $("loginStatus").textContent = e.message;
@@ -487,6 +486,7 @@
         $("addTrack").textContent = "＋ Tambahkan track";
         $("cancelEdit").classList.add("hidden");
       }
+      const simpanDurasi = (d) => (Number.isFinite(d) ? Math.round(d) : "live");
       function titleFromUrl(value) {
         try {
           const parsed = new URL(value);
@@ -501,7 +501,7 @@
         }
       }
       function readAudioDuration(audio, url) {
-        audio.crossOrigin = "anonymous";
+        audio.removeAttribute("crossorigin"); // banyak CDN tanpa header CORS; pemutaran tidak membutuhkannya
         audio.preload = "metadata";
         return new Promise((resolve, reject) => {
           let timeout;
@@ -512,8 +512,8 @@
           };
           const onMetadata = () => {
             cleanup();
-            if (!Number.isFinite(audio.duration) || audio.duration <= 0)
-              reject(Error("Durasi tidak tersedia atau audio bersifat live."));
+            if (!(audio.duration > 0))
+              reject(Error("Durasi tidak tersedia."));
             else resolve(audio.duration);
           };
           const onError = () => {
@@ -589,7 +589,7 @@
           audio.controls = true;
           audio.classList.remove("hidden");
           $("trackStatus").textContent =
-            "URL valid · Durasi " + formatTime(duration) + " · pratinjau siap.";
+            "URL valid · " + (Number.isFinite(duration) ? "Durasi " + formatTime(duration) : "Siaran langsung") + " · pratinjau siap.";
           $("trackStatus").className = "status success";
         } catch (error) {
           if (revision !== audioTestRevision) return;
@@ -682,7 +682,7 @@
                 category: importCategory,
                 source_type: "url",
                 audio_url: parsed.href,
-                duration: Math.round(duration),
+                duration: simpanDurasi(duration),
                 sort_order: (s.tracks || []).length + added.length,
                 is_active: true,
               });
@@ -760,7 +760,7 @@
             category: $("category").value,
             source_type: "url",
             audio_url: url,
-            duration: Math.round(validatedAudio.duration),
+            duration: simpanDurasi(validatedAudio.duration),
             sort_order: existingTrack?.sort_order ?? s.tracks.length,
             is_active: true,
           };

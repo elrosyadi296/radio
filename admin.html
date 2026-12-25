@@ -47,7 +47,7 @@
       </div>
       <button class="btn primary" id="loginBtn">Buka studio</button>
       <p class="status" id="loginStatus">
-        Gunakan PIN backend jika endpoint sudah dikonfigurasi.
+        Login memerlukan endpoint backend dan PIN operator yang valid.
       </p>
     </div>
     <div class="wrap hidden" id="app">
@@ -93,8 +93,8 @@
       <div class="extra">
         <section class="card"><h2>Live Mic</h2><p class="muted" id="liveInfo">Mikrofon mati. Pakai headset agar tidak berdengung.</p><button class="btn primary" id="liveBtn">Nyalakan mikrofon</button></section>
         <section class="card"><h2>Jam selesai playlist</h2><label>Jumlah putaran<input id="loops" type="number" min="1" value="1"></label><p id="estSummary"></p><ol id="estList"></ol></section>
-        <section class="card"><h2>Program siaran</h2><input id="progName" maxlength="80" placeholder="Nama program, mis. Ngaji sore"><label>Mulai<input id="progStart" type="time"></label><label>Selesai<input id="progEnd" type="time"></label><label>Audio<select id="progTrack"></select></label><button class="btn primary" id="addProg">Tambah program</button><ul id="progList"></ul></section>
-        <section class="card"><h2>Adzan</h2><label><input id="adzanOn" type="checkbox"> Putar adzan otomatis</label><br><label>Kota<input id="city" placeholder="Kebumen"></label><label>URL adzan (HTTPS)<input id="adzanUrl" type="url"></label><label>URL adzan Subuh<input id="adzanSubuhUrl" type="url"></label><label>Durasi adzan (detik)<input id="adzanDuration" type="number" placeholder="240"></label><div id="jadwalPreview"></div></section>
+        <section class="card"><h2>Program siaran</h2><input id="progName" maxlength="80" placeholder="Nama program, mis. Ngaji sore"><div class="row2"><label>Mulai<input id="progStart" type="time"></label><label>Selesai<input id="progEnd" type="time"></label></div><label>Sumber audio<select id="progSource"><option value="playlist">Ambil dari playlist</option><option value="url">URL baru</option></select></label><label id="progTrackBox">Track<select id="progTrack"></select></label><label id="progUrlBox" hidden>URL audio<input id="progUrl" type="url" placeholder="https://"></label><button class="btn primary" id="addProg">Tambah program</button><ul id="progList"></ul></section>
+        <section class="card"><h2>Adzan</h2><label><input id="adzanOn" type="checkbox"> Putar adzan otomatis</label><label>Kota<input id="city" placeholder="Kebumen"></label><label>URL adzan Dzuhur, Ashar, Maghrib, Isya<input id="adzanUrl" type="url"></label><label>URL adzan Subuh<input id="adzanSubuhUrl" type="url"></label><p class="muted" id="adzanInfo"></p><div id="jadwalPreview"></div></section>
       </div>
       <div class="layout">
         <div>
@@ -322,8 +322,7 @@
               />
             </div>
             <p class="notice">
-              Keamanan admin wajib divalidasi oleh server. PIN lokal pada
-              browser bukan autentikasi produksi. Jangan simpan PIN rahasia di
+              Login admin divalidasi oleh backend. Jangan simpan PIN rahasia di
               HTML atau Spreadsheet terbuka.
             </p>
             <div class="status" id="apiStatus"></div>

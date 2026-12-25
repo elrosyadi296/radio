@@ -3,7 +3,6 @@ img,audio,select,input,textarea{max-width:100%}
 .extra>*,.layout>*{min-width:0}
 .extra ul,.extra ol,.jadwal ul{padding-left:18px;overflow-wrap:anywhere}
 .extra ol{max-height:260px;overflow:auto}
-.extra input:not([type=checkbox]),.extra select{width:100%;margin:4px 0 10px;padding:10px;font:inherit;border-radius:10px;border:1px solid #ffffff40;background:#0b3b2e;color:#f3f7f2}
 .jadwal h2,#jadwalPreview h2{font-size:18px;margin:12px 0 8px}
 .sholat{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:8px;text-align:center}
 .sholat span{background:#072a21;border-radius:12px;padding:8px}.sholat b{display:block;color:#ffc933;font-size:13px}
@@ -11,3 +10,20 @@ img,audio,select,input,textarea{max-width:100%}
   body.listener main{max-width:1080px;display:grid;grid-template-columns:1fr 1fr;align-content:start;column-gap:40px}
   body.listener header,body.listener footer{grid-column:1/-1}
 }
+.tabs{position:sticky;top:0;z-index:4;display:flex;gap:4px;overflow-x:auto;padding:8px 0;margin-bottom:12px;background:#0b3b2e;border-bottom:1px solid #1f5a47}
+.tabs button{flex:none;min-height:40px;background:none;border:0;border-radius:8px;color:#a9c6b8;font:600 14px sans-serif;padding:10px 14px;cursor:pointer}
+.tabs button[aria-current=true]{background:#ffc933;color:#072a21}
+@media(max-width:520px){.tabs{flex-wrap:wrap;overflow-x:visible}.tabs button{font-size:13px;padding-left:8px;padding-right:8px}}
+.pane{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px;align-items:start}
+.pane[hidden],.pane [hidden]{display:none}
+.pane>.card{margin:0;min-width:0}
+.pane .playlist,.pane #progList{max-height:60vh;overflow:auto}
+.pane label{display:block;margin:0 0 14px;font-size:13px;font-weight:600;color:#a9c6b8}
+.pane .card input:not([type=checkbox]):not([type=range]):not([type=file]):not(.interval-input),.pane .card select{display:block;width:100%;height:44px;margin:6px 0 0;padding:0 12px;font:500 14px/1.2 "DM Sans",sans-serif;color:#f3f7f2;background:#0b3b2e;border:1px solid #2c6b56;border-radius:10px;box-shadow:none;color-scheme:dark}
+.pane .card input:focus,.pane .card select:focus{outline:2px solid #ffc933;outline-offset:1px}
+.pane #progName{margin:0 0 14px}
+.pane input[type=checkbox]{width:16px;height:16px;margin-right:8px;vertical-align:-3px;accent-color:#ffc933}
+.pane .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pane #addProg{width:100%;height:44px}
+.pane #progList{list-style:none;padding:0;margin:16px 0 0}
+.pane #progList li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #1f5a47}

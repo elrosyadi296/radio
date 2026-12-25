@@ -142,7 +142,7 @@
         }
         const url = r.track.audio_url, total = Number(r.track.duration) || 0;
         $("progress").value = total ? r.position / total : 0;
-        $("audio-timer").textContent = fmt(r.position) + " / " + (total ? fmt(total) + " · selesai " + YapikaJadwal.clock(now + (total - r.position) * 1000) : "--:--");
+        $("audio-timer").textContent = r.track.duration === "live" ? "Siaran langsung" : fmt(r.position) + " / " + (total ? fmt(total) + " · selesai " + YapikaJadwal.clock(now + (total - r.position) * 1000) : "--:--");
         if (state.command.action === "pause" && !r.special) {
           audio.pause(); $("tap").classList.add("hidden");
           return show("Jeda", "Siaran dijeda", r.track.title);
@@ -153,7 +153,7 @@
         audio.muted = YapikaLive.ducking && audio.volume > 0.5; // iOS mengabaikan volume
         if (audio.readyState < 1) return show("Memuat", "Menyambungkan siaran", r.track.title);
         if (r.position >= audio.duration) return;
-        if (Math.abs(audio.currentTime - r.position) > 3) audio.currentTime = r.position;
+        if (r.track.duration !== "live" && Math.abs(audio.currentTime - r.position) > 3) audio.currentTime = r.position;
         if (audio.paused) play();
         else { $("tap").classList.add("hidden"); show("On air", "Sedang mengudara", r.track.title, "live"); }
       }

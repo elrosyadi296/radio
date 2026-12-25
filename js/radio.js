@@ -1,7 +1,7 @@
 // Jadwal siaran bersama: semua perangkat menghitung posisi yang sama dari perintah admin.
 window.YapikaRadio = (() => {
   const id = (t) => String(t?.track_id || t?.id || "");
-  const dur = (t) => Number(t?.duration) || 180;
+  const dur = (t) => t?.duration === "live" ? 86400 : Number(t?.duration) || 180;
   const gcd = (a, b) => (b ? gcd(b, a % b) : a);
   function sequence(state) {
     const all = state.tracks || [], set = state.settings || {};
